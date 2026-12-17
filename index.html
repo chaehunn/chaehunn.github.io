@@ -1,0 +1,2454 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WAVES OF GRAPHIC — 박채훈 텍스타일 패턴 포트폴리오</title>
+  <meta name="description" content="계명대학교 텍스타일디자인과 박채훈(Park Chae Hun)의 그래픽 패턴 디자인 포트폴리오 — 거실, 주방, 놀이방, 휴식방 네 개의 방으로 담은 15개의 패턴 컬렉션." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+
+  <style>
+    /* =====================================================================
+       0. DESIGN TOKENS — 따뜻함(Icons.jfif 무드) + 트래버틴 크림 톤
+       색감이나 폰트 크기를 바꾸고 싶으면 이 영역의 변수만 수정하세요.
+    ===================================================================== */
+    :root {
+      --bg-base: #F3EDE2;          /* 메인 오트밀 크림 바탕 */
+      --bg-band: #EAE2D3;          /* 교차 섹션 따뜻한 샌드 톤 */
+      --bg-card: #FAF7F1;          /* 카드 표면 */
+      --bg-white: #FFFDF9;         /* 매트 프레임 화이트 */
+      --ink: #2F2922;              /* 딥 에스프레소 차콜 (본문) */
+      --ink-soft: #645A4F;         /* 보조 설명 텍스트 */
+      --ink-faint: #928779;        /* 캡션·라벨 */
+      --line: rgba(47, 41, 34, 0.12);
+      --line-strong: rgba(47, 41, 34, 0.24);
+      --bridge: #C95B3A;           /* 브릿지 그래픽 시그니처 테라코타 */
+
+      /* 챕터별 뮤트 액센트 (PDF 원문 스프레드 톤 매칭) */
+      --ch1: #D96B4F; --ch1-soft: #F2DDD6;   /* 01. 거실 (Ancient Wave) */
+      --ch2: #7A9468; --ch2-soft: #E0E7DA;   /* 02. 주방 (Graphic Bloom) */
+      --ch3: #6488A4; --ch3-soft: #DCE6EE;   /* 03. 놀이방 (Playful Wave) */
+      --ch4: #8F8299; --ch4-soft: #EAE4EE;   /* 04. 휴식방 (Pastel Pals) */
+
+      --font-display: 'Fraunces', 'Plus Jakarta Sans', Georgia, serif;
+      --font-sans: 'Pretendard', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+
+      --radius-lg: 22px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --container: 1200px;
+      --shadow-soft: 0 18px 42px -24px rgba(47, 41, 34, 0.28);
+      --shadow-card: 0 10px 30px -20px rgba(47, 41, 34, 0.2);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+      background: var(--bg-base);
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      color: var(--ink);
+      background-color: var(--bg-base);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* 전체 배경 트래버틴·수제지 질감 레이어
+       (images/bg_texture.jpg 파일을 넣으면 자동으로 그 질감이 깔립니다) */
+    .global-texture {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background-image:
+        radial-gradient(rgba(130, 108, 78, 0.055) 1px, transparent 0),
+        radial-gradient(rgba(96, 78, 56, 0.035) 1px, transparent 0),
+        linear-gradient(115deg, rgba(255, 250, 240, 0.35), rgba(220, 206, 180, 0.22));
+      background-size: 26px 26px, 41px 41px, 100% 100%;
+      background-position: 0 0, 13px 17px, 0 0;
+    }
+    .global-texture::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: url('images/bg_texture.jpg') center/cover no-repeat;
+      opacity: 0.22;
+      mix-blend-mode: multiply;
+    }
+
+    img { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+
+    .container {
+      width: min(100% - 48px, var(--container));
+      margin-inline: auto;
+    }
+
+    /* ================= TOP NAVIGATION (Icons.jfif 미니멀 감성) ================= */
+    .site-nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 90;
+      padding: 16px 0;
+      transition: background 0.28s ease, box-shadow 0.28s ease, padding 0.28s ease;
+    }
+    .site-nav.scrolled {
+      background: rgba(243, 237, 226, 0.9);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 1px 0 var(--line);
+      padding: 12px 0;
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand-mark {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: 0.04em;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+    }
+    .brand-dot {
+      width: 10px; height: 10px; border-radius: 50%;
+      background: var(--bridge);
+      display: inline-block;
+    }
+    .site-nav:not(.scrolled) .brand-mark,
+    .site-nav:not(.scrolled) .nav-links a {
+      color: #FFFDF8;
+      text-shadow: 0 1px 10px rgba(32, 26, 18, 0.45);
+    }
+    .site-nav:not(.scrolled) .nav-links a.active {
+      background: rgba(255, 253, 248, 0.92);
+      color: var(--ink);
+      text-shadow: none;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+    .nav-links a {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      padding: 7px 12px;
+      border-radius: 999px;
+      transition: all 0.2s ease;
+    }
+    .nav-links a:hover {
+      background: rgba(47, 41, 34, 0.08);
+    }
+    .site-nav:not(.scrolled) .nav-links a:hover {
+      background: rgba(255, 253, 248, 0.22);
+    }
+    .nav-links a.active {
+      background: var(--ink);
+      color: #FFFDF8;
+    }
+    .nav-toggle {
+      display: none;
+      width: 40px; height: 40px;
+      border-radius: 10px;
+      align-items: center; justify-content: center;
+      font-size: 1.25rem;
+      background: rgba(243, 237, 226, 0.85);
+      color: var(--ink);
+    }
+
+    /* ================= SMART IMAGE SLOT & PLACEHOLDER ================= */
+    .media-slot {
+      position: relative;
+      overflow: hidden;
+      background: var(--slot-bg, #E5DCCB);
+      display: block;
+      width: 100%;
+    }
+    .media-slot img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      position: relative;
+      z-index: 2;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+    }
+    .media-slot.is-missing img {
+      opacity: 0;
+      pointer-events: none;
+    }
+    .slot-placeholder {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 16px;
+      gap: 6px;
+      background:
+        repeating-linear-gradient(
+          -45deg,
+          rgba(47, 41, 34, 0.025) 0,
+          rgba(47, 41, 34, 0.025) 8px,
+          transparent 8px,
+          transparent 18px
+        ),
+        var(--slot-bg, #E8DFCE);
+      color: var(--ink-soft);
+      border: 1.5px dashed rgba(47, 41, 34, 0.2);
+    }
+    .slot-placeholder .ph-shape {
+      width: 40px; height: 40px;
+      opacity: 0.65;
+      margin-bottom: 2px;
+      color: var(--slot-accent, var(--bridge));
+    }
+    .slot-placeholder .ph-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.01em;
+    }
+    .slot-placeholder .ph-file {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.68rem;
+      background: rgba(255, 253, 249, 0.8);
+      padding: 2px 8px;
+      border-radius: 999px;
+      color: var(--ink-soft);
+      max-width: 92%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .slot-placeholder .ph-ratio {
+      font-size: 0.65rem;
+      color: var(--ink-faint);
+    }
+    .media-slot.is-clickable { cursor: zoom-in; }
+    .media-slot.is-clickable:hover img { transform: scale(1.035); }
+    .media-slot.is-clickable:hover .slot-zoom-hint { opacity: 1; }
+
+    .slot-zoom-hint {
+      position: absolute;
+      right: 10px; bottom: 10px;
+      z-index: 4;
+      background: rgba(47, 41, 34, 0.82);
+      color: #FFFDF8;
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 999px;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+      pointer-events: none;
+    }
+
+    /* 슬롯 인스펙터(이미지 교체 도우미) 모드 활성화 시 오버레이 */
+    .slot-debug-badge {
+      display: none;
+      position: absolute;
+      top: 8px; left: 8px; right: 8px;
+      z-index: 6;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      pointer-events: none;
+    }
+    body.show-slot-guide .slot-debug-badge { display: flex; }
+    body.show-slot-guide .media-slot {
+      outline: 2px dashed var(--bridge);
+      outline-offset: -2px;
+      cursor: pointer !important;
+    }
+    .dbg-chip {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.64rem;
+      font-weight: 700;
+      padding: 3px 7px;
+      border-radius: 6px;
+      background: rgba(47, 41, 34, 0.9);
+      color: #FFFDF8;
+      pointer-events: auto;
+      max-width: 75%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .dbg-test-btn {
+      font-size: 0.64rem;
+      font-weight: 700;
+      padding: 3px 7px;
+      border-radius: 6px;
+      background: var(--bridge);
+      color: #FFFDF8;
+      pointer-events: auto;
+    }
+
+    /* ================= HERO / COVER SECTION ================= */
+    .hero {
+      position: relative;
+      min-height: 82vh;
+      display: flex;
+      align-items: center;
+      overflow: visible;
+      background: #4E4539;
+    }
+    .hero-bg-wrap {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      z-index: 0;
+    }
+    .hero-bg-wrap .media-slot {
+      width: 100%; height: 100%;
+      --slot-bg: #6A6355;
+    }
+    .hero-bg-wrap .slot-placeholder {
+      border: none;
+      background:
+        radial-gradient(circle at 22% 28%, rgba(217, 107, 79, 0.28), transparent 45%),
+        radial-gradient(circle at 78% 72%, rgba(122, 148, 104, 0.3), transparent 48%),
+        linear-gradient(155deg, #565246 0%, #7C7362 52%, #474036 100%);
+      color: rgba(255, 253, 248, 0.72);
+      justify-content: flex-end;
+      align-items: flex-end;
+      padding: 22px 26px;
+    }
+    .hero-bg-wrap .slot-placeholder .ph-shape,
+    .hero-bg-wrap .slot-placeholder .ph-label { display: none; }
+    .hero-bg-wrap .slot-placeholder .ph-file {
+      background: rgba(255, 253, 248, 0.16);
+      color: #FFFDF8;
+      border: 1px solid rgba(255, 253, 248, 0.28);
+    }
+    .hero-bg-wrap .slot-placeholder .ph-ratio { color: rgba(255, 253, 248, 0.65); }
+    .hero-scrim {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      background: linear-gradient(105deg, rgba(38, 32, 24, 0.56) 0%, rgba(38, 32, 24, 0.2) 60%, rgba(38, 32, 24, 0.32) 100%);
+      pointer-events: none;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 4;
+      padding: 130px 0 110px;
+      color: #FFFDF8;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 32px;
+      align-items: center;
+    }
+    .hero-kicker {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(255, 253, 248, 0.88);
+      margin-bottom: 18px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .hero-kicker::before {
+      content: "";
+      width: 28px; height: 2px;
+      background: var(--ch1);
+      display: inline-block;
+    }
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.8rem, 6.2vw, 5.2rem);
+      font-weight: 800;
+      line-height: 0.98;
+      letter-spacing: -0.02em;
+      margin: 0 0 22px;
+      text-shadow: 0 12px 32px rgba(24, 18, 12, 0.26);
+    }
+    .hero-title .outline {
+      display: block;
+      -webkit-text-stroke: 1.5px rgba(255, 253, 248, 0.88);
+      color: transparent;
+      font-weight: 600;
+      font-size: 0.74em;
+      line-height: 1.05;
+    }
+    .hero-sub {
+      font-size: 1.05rem;
+      max-width: 480px;
+      color: rgba(255, 253, 248, 0.92);
+      margin: 0 0 28px;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary {
+      background: var(--ch1);
+      color: #FFFDF8;
+      box-shadow: 0 10px 24px -10px rgba(201, 91, 58, 0.75);
+    }
+    .btn-ghost-light {
+      border: 1.5px solid rgba(255, 253, 248, 0.65);
+      color: #FFFDF8;
+      background: rgba(255, 253, 248, 0.08);
+    }
+    .hero-meta-card {
+      justify-self: end;
+      background: rgba(243, 237, 226, 0.92);
+      color: var(--ink);
+      border-radius: var(--radius-lg);
+      padding: 24px 26px;
+      max-width: 310px;
+      box-shadow: var(--shadow-soft);
+      backdrop-filter: blur(8px);
+    }
+    .hero-meta-card .meta-label {
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--bridge);
+      margin-bottom: 8px;
+    }
+    .hero-meta-card h3 {
+      margin: 0 0 8px;
+      font-size: 1.1rem;
+      font-weight: 800;
+    }
+    .hero-meta-card p {
+      margin: 0;
+      font-size: 0.86rem;
+      color: var(--ink-soft);
+      line-height: 1.55;
+    }
+    .hero-meta-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 14px;
+    }
+    .hero-meta-pills span {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--bg-band);
+      color: var(--ink);
+    }
+
+    /* 경계를 넘나드는 시그니처 브릿지 그래픽 (Icons.jfif 문어 다리 모티브 오마주) */
+    .bridge-wrap {
+      position: absolute;
+      right: 4%;
+      bottom: -82px;
+      width: clamp(190px, 24vw, 340px);
+      z-index: 12;
+      pointer-events: none;
+    }
+    .bridge-wrap svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      filter: drop-shadow(0 12px 24px rgba(47, 41, 34, 0.14));
+    }
+
+    /* ================= SECTION BASE ================= */
+    .section {
+      position: relative;
+      padding: 96px 0;
+    }
+    .section.band {
+      background: rgba(234, 226, 211, 0.62);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+    .eyebrow {
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent, var(--bridge));
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .eyebrow::before {
+      content: "";
+      width: 18px; height: 2px;
+      background: currentColor;
+      display: inline-block;
+    }
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 3.6vw, 2.9rem);
+      font-weight: 800;
+      line-height: 1.12;
+      margin: 0 0 14px;
+      letter-spacing: -0.02em;
+    }
+    .section-lead {
+      font-size: 1.02rem;
+      color: var(--ink-soft);
+      max-width: 640px;
+      margin: 0;
+    }
+
+    /* ================= ABOUT ME (목차 0: 내 소개) ================= */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 0.88fr 1.12fr;
+      gap: 56px;
+      align-items: center;
+    }
+    .about-photo-stage {
+      position: relative;
+      padding: 18px;
+    }
+    .about-photo-bg {
+      position: absolute;
+      inset: 0 36px 36px 0;
+      border-radius: 36% 64% 58% 42% / 44% 48% 52% 56%;
+      background: var(--ch1-soft);
+      z-index: 0;
+    }
+    .about-photo-frame {
+      position: relative;
+      z-index: 2;
+      border-radius: var(--radius-lg);
+      padding: 12px;
+      background: var(--bg-white);
+      box-shadow: var(--shadow-soft);
+      transform: rotate(-1.5deg);
+    }
+    .about-photo-frame .media-slot {
+      aspect-ratio: 4 / 4.6;
+      border-radius: var(--radius-md);
+      --slot-bg: #E5DAC9;
+      --slot-accent: var(--ch1);
+    }
+    .about-name-row {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .about-name-row h2 {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 3.6vw, 2.8rem);
+      font-weight: 800;
+      color: var(--bridge);
+      margin: 0;
+    }
+    .about-name-row span {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--ink-soft);
+      letter-spacing: 0.04em;
+    }
+    .about-story {
+      font-size: 0.98rem;
+      color: var(--ink);
+      margin: 0 0 22px;
+    }
+    .about-concepts {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 26px;
+    }
+    .concept-box {
+      background: var(--bg-card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+    }
+    .concept-box strong {
+      display: block;
+      font-size: 0.76rem;
+      letter-spacing: 0.1em;
+      color: var(--bridge);
+      margin-bottom: 6px;
+    }
+    .concept-box p {
+      margin: 0;
+      font-size: 0.84rem;
+      color: var(--ink-soft);
+      line-height: 1.55;
+    }
+
+    /* 프로필 상세 (검증된 PDF 원문 정보) */
+    .resume-grid {
+      margin-top: 52px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .resume-card {
+      background: var(--bg-card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 22px 24px;
+    }
+    .resume-card h4 {
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--bridge);
+      margin: 0 0 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--line);
+    }
+    .resume-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+    .resume-list li {
+      font-size: 0.86rem;
+      line-height: 1.48;
+    }
+    .resume-list .date {
+      display: block;
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--ink-faint);
+      margin-bottom: 1px;
+    }
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+    .skill-tags span {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--bg-band);
+      color: var(--ink);
+    }
+    .contact-mini {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px dashed var(--line-strong);
+      font-size: 0.83rem;
+      color: var(--ink-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    /* ================= 4-COLUMN ROOM INDEX (Icons.jfif 핵심 시그니처) ================= */
+    .toc-header {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 52px;
+    }
+    .toc-header p {
+      font-size: 1.25rem;
+      font-weight: 500;
+      color: var(--ink);
+      margin: 0;
+      line-height: 1.55;
+    }
+    .toc-header p strong { font-weight: 800; color: var(--bridge); }
+    .toc-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+    }
+    .toc-card {
+      text-align: center;
+      padding: 28px 20px 24px;
+      border-radius: var(--radius-lg);
+      background: transparent;
+      border: 1px solid transparent;
+      transition: transform 0.28s ease, background 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .toc-card:hover {
+      background: var(--bg-card);
+      border-color: var(--line);
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-card);
+    }
+    .toc-circle {
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      overflow: hidden;
+      margin-bottom: 18px;
+      background: var(--room-soft);
+      border: 3px solid var(--bg-white);
+      box-shadow: 0 8px 20px -12px rgba(47, 41, 34, 0.35);
+      position: relative;
+      flex-shrink: 0;
+    }
+    .toc-circle .media-slot {
+      width: 100%; height: 100%;
+      --slot-bg: var(--room-soft);
+      --slot-accent: var(--room-accent);
+    }
+    .toc-circle .slot-placeholder {
+      border: none;
+      padding: 8px;
+      gap: 2px;
+      background: var(--room-soft);
+    }
+    .toc-circle .slot-placeholder .ph-shape { width: 42px; height: 42px; opacity: 1; }
+    .toc-circle .slot-placeholder .ph-label,
+    .toc-circle .slot-placeholder .ph-ratio { display: none; }
+    .toc-circle .slot-placeholder .ph-file { font-size: 0.56rem; padding: 1px 5px; }
+    .toc-num {
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      color: var(--room-accent);
+      margin-bottom: 4px;
+    }
+    .toc-card h3 {
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      margin: 0 0 2px;
+      color: var(--ink);
+    }
+    .toc-en {
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-faint);
+      margin-bottom: 12px;
+    }
+    .toc-desc {
+      font-size: 0.84rem;
+      color: var(--ink-soft);
+      margin: 0 0 14px;
+      line-height: 1.5;
+      min-height: 3.0em;
+    }
+    .toc-count {
+      margin-top: auto;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--room-soft);
+      color: var(--ink);
+    }
+
+    /* ================= ROOM CHAPTER WRAPPER ================= */
+    .room-section {
+      padding: 88px 0 96px;
+      border-top: 1px solid var(--line);
+      position: relative;
+    }
+    .room-section:nth-of-type(even) {
+      background: rgba(234, 226, 211, 0.45);
+    }
+
+    /* 방 간지 (PDF 인디자인 스프레드 무드: 색면 + 화이트 매트 공간 사진 + 대표 원단) */
+    .room-opener {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 44px;
+      align-items: center;
+      margin-bottom: 58px;
+    }
+    .room-opener-left {
+      position: relative;
+    }
+    .room-color-block {
+      position: absolute;
+      width: 68%;
+      height: 62%;
+      left: -14px;
+      bottom: -14px;
+      background: var(--room-accent);
+      opacity: 0.85;
+      border-radius: 12px;
+      z-index: 0;
+    }
+    .room-photo-mat {
+      position: relative;
+      z-index: 2;
+      background: var(--bg-white);
+      padding: 18px;
+      border-radius: 10px;
+      box-shadow: var(--shadow-soft);
+    }
+    .room-photo-mat .media-slot {
+      aspect-ratio: 16 / 10;
+      border-radius: 4px;
+      --slot-bg: var(--room-soft);
+      --slot-accent: var(--room-accent);
+    }
+    .room-badge-num {
+      position: absolute;
+      top: -16px;
+      right: -12px;
+      z-index: 4;
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: var(--room-accent);
+      color: #FFFDF8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1.25rem;
+      box-shadow: 0 8px 18px -6px rgba(47, 41, 34, 0.35);
+      border: 3px solid var(--bg-white);
+    }
+    .room-opener-meta {
+      margin-top: 34px;
+      padding-left: 6px;
+    }
+    .room-title-row {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+    .room-title-row h2 {
+      font-size: clamp(1.85rem, 3.2vw, 2.4rem);
+      font-weight: 800;
+      margin: 0;
+      letter-spacing: -0.02em;
+    }
+    .room-title-row .en {
+      font-family: var(--font-display);
+      font-size: 1.12rem;
+      font-weight: 600;
+      color: var(--room-accent);
+    }
+    .room-series-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--ink-soft);
+      margin-bottom: 12px;
+    }
+    .room-series-tag span {
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: var(--room-soft);
+      color: var(--ink);
+    }
+    .room-copy {
+      font-size: 0.98rem;
+      color: var(--ink);
+      margin: 0 0 18px;
+      max-width: 500px;
+    }
+    .room-index-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+    .room-index-pills a {
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--bg-card);
+      border: 1px solid var(--line);
+      color: var(--ink-soft);
+      transition: all 0.2s ease;
+    }
+    .room-index-pills a:hover {
+      border-color: var(--room-accent);
+      color: var(--ink);
+      background: var(--room-soft);
+    }
+    .room-hero-fabric {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-soft);
+    }
+    .room-hero-fabric .media-slot {
+      aspect-ratio: 4 / 3.4;
+      --slot-bg: var(--room-soft);
+      --slot-accent: var(--room-accent);
+    }
+
+    /* ================= DESIGN CARDS (Ch.1~3: 메인1+추가2+목업 / Ch.4: 단독) ================= */
+    .designs-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 34px;
+    }
+
+    .design-card {
+      background: var(--bg-card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      box-shadow: var(--shadow-card);
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 30px;
+      align-items: start;
+      transition: border-color 0.25s ease;
+    }
+    .design-card:hover {
+      border-color: color-mix(in srgb, var(--room-accent) 45%, transparent);
+    }
+
+    /* 좌측: 메인 패턴 1 + (추가 2종 나란히) */
+    .design-media-col {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .main-pattern-box {
+      position: relative;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid var(--line);
+    }
+    .main-pattern-box .media-slot {
+      aspect-ratio: 4 / 3.2;
+      --slot-bg: var(--room-soft);
+      --slot-accent: var(--room-accent);
+    }
+    .corner-tag {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      z-index: 4;
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(250, 247, 241, 0.92);
+      color: var(--ink);
+      backdrop-filter: blur(4px);
+      pointer-events: none;
+    }
+
+    /* 핵심: 추가 2개 이미지 슬롯 (컬러웨이 또는 서브디자인 겸용) */
+    .sub-pair-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .sub-slot-card {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .sub-slot-frame {
+      position: relative;
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      border: 1px solid var(--line);
+    }
+    .sub-slot-frame .media-slot {
+      aspect-ratio: 4 / 3;
+      --slot-bg: var(--room-soft);
+      --slot-accent: var(--room-accent);
+    }
+    .sub-slot-caption {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.74rem;
+      color: var(--ink-soft);
+      padding: 0 2px;
+    }
+    .sub-slot-caption strong {
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    /* 우측: 텍스트 정보 + 컬러 도트 + 독립형 목업 */
+    .design-info-col {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+    .design-header-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .design-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--room-soft);
+      color: var(--ink);
+    }
+    .draft-badge {
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: #8A5A2B;
+      background: #F6E9D7;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+    .design-card h3 {
+      font-size: 1.38rem;
+      font-weight: 800;
+      margin: 0 0 3px;
+      line-height: 1.25;
+      letter-spacing: -0.015em;
+    }
+    .design-en {
+      font-family: var(--font-display);
+      font-size: 0.96rem;
+      color: var(--room-accent);
+      font-weight: 600;
+      margin: 0 0 14px;
+    }
+    .design-desc {
+      font-size: 0.9rem;
+      color: var(--ink-soft);
+      margin: 0 0 18px;
+      line-height: 1.62;
+    }
+    .palette-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .palette-row .label {
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-faint);
+      margin-right: 4px;
+    }
+    .swatch-dot {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 2px solid var(--bg-white);
+      box-shadow: 0 1px 4px rgba(47, 41, 34, 0.25);
+      transition: transform 0.15s ease;
+    }
+    .swatch-dot:hover { transform: scale(1.2); }
+
+    .mockup-box {
+      margin-top: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .mockup-label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.74rem;
+      color: var(--ink-soft);
+    }
+    .mockup-label-row strong {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--ink);
+    }
+    .mockup-frame {
+      position: relative;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid var(--line);
+    }
+    .mockup-frame .media-slot {
+      aspect-ratio: 16 / 10;
+      --slot-bg: #EBE4D7;
+      --slot-accent: var(--room-accent);
+    }
+    .card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .mini-btn {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 7px 13px;
+      border-radius: 999px;
+      background: var(--bg-band);
+      color: var(--ink);
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+    .mini-btn:hover {
+      background: var(--room-soft);
+      transform: translateY(-1px);
+    }
+    .mini-btn.accent {
+      background: var(--ink);
+      color: #FFFDF8;
+    }
+
+    /* Ch.04 휴식방 단독 카드 (여백을 크게 열어 차분한 리듬 연출) */
+    .design-card.is-solo {
+      grid-template-columns: 1.25fr 0.75fr;
+      padding: 36px;
+      gap: 44px;
+      background: linear-gradient(135deg, #FBF9F5 0%, #F4F0F7 100%);
+    }
+    .design-card.is-solo .main-pattern-box .media-slot {
+      aspect-ratio: 4 / 3;
+    }
+    .design-card.is-solo .design-info-col {
+      justify-content: center;
+    }
+
+    /* 다음 방 연결 바 */
+    .next-room-bar {
+      margin-top: 40px;
+      display: flex;
+      justify-content: flex-end;
+    }
+    .next-room-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      padding: 12px 22px;
+      border-radius: 999px;
+      background: var(--bg-card);
+      border: 1px solid var(--line-strong);
+      transition: all 0.2s ease;
+    }
+    .next-room-link:hover {
+      background: var(--ink);
+      color: #FFFDF8;
+      border-color: var(--ink);
+    }
+
+    /* ================= OUTRO / CONTACT (Icons.jfif 하단 위트 톤) ================= */
+    .outro {
+      padding: 96px 0 60px;
+      text-align: center;
+      background: rgba(234, 226, 211, 0.72);
+      border-top: 1px solid var(--line);
+    }
+    .outro-divider {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      margin: 0 auto 24px;
+      background: var(--bg-card);
+      border: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--bridge);
+    }
+    .outro-quote {
+      font-family: var(--font-display);
+      font-size: clamp(1.35rem, 2.8vw, 2rem);
+      font-weight: 600;
+      line-height: 1.45;
+      max-width: 680px;
+      margin: 0 auto 30px;
+      color: var(--ink);
+    }
+    .outro-contact {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 42px;
+    }
+    .contact-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: 999px;
+      background: var(--bg-card);
+      border: 1px solid var(--line);
+      font-size: 0.86rem;
+      font-weight: 700;
+      transition: all 0.2s ease;
+    }
+    .contact-pill:hover {
+      background: var(--ink);
+      color: #FFFDF8;
+    }
+    .outro-legal {
+      font-size: 0.78rem;
+      color: var(--ink-faint);
+      line-height: 1.7;
+      padding-top: 26px;
+      border-top: 1px solid var(--line);
+      max-width: 660px;
+      margin: 0 auto;
+    }
+
+    /* ================= LIGHTBOX & 2x2 REPEAT TILING ================= */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(29, 25, 20, 0.9);
+      backdrop-filter: blur(8px);
+      display: none;
+      flex-direction: column;
+      padding: 20px;
+    }
+    .lightbox.open { display: flex; }
+    .lb-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      color: #FFFDF8;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+    .lb-title-group strong { display: block; font-size: 1.05rem; }
+    .lb-title-group span { font-size: 0.78rem; color: rgba(255, 253, 248, 0.72); }
+    .lb-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .lb-btn {
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 7px 13px;
+      border-radius: 999px;
+      background: rgba(255, 253, 248, 0.14);
+      color: #FFFDF8;
+      transition: background 0.18s ease;
+    }
+    .lb-btn:hover { background: rgba(255, 253, 248, 0.25); }
+    .lb-btn.active { background: var(--ch1); color: #FFFDF8; }
+    .lb-close {
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      background: rgba(255, 253, 248, 0.18);
+      color: #FFFDF8;
+      font-size: 1.15rem;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .lb-stage {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 0;
+      position: relative;
+    }
+    .lb-single-img {
+      max-width: 100%;
+      max-height: 100%;
+      border-radius: 12px;
+      object-fit: contain;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+      background: var(--bg-base);
+    }
+    .lb-repeat-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      grid-template-rows: repeat(2, 1fr);
+      width: min(82vh, 88vw);
+      height: min(74vh, 88vw);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+      position: relative;
+      background: var(--bg-base);
+    }
+    .lb-repeat-tile {
+      width: 100%;
+      height: 100%;
+      background-size: cover;
+      background-position: center;
+    }
+    .lb-repeat-grid.show-seams::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        linear-gradient(to right, transparent calc(50% - 1px), rgba(255, 255, 255, 0.85) calc(50% - 1px), rgba(255, 255, 255, 0.85) calc(50% + 1px), transparent calc(50% + 1px)),
+        linear-gradient(to bottom, transparent calc(50% - 1px), rgba(255, 255, 255, 0.85) calc(50% - 1px), rgba(255, 255, 255, 0.85) calc(50% + 1px), transparent calc(50% + 1px));
+    }
+    .lb-empty-note {
+      color: #FFFDF8;
+      text-align: center;
+      padding: 36px;
+      border: 1.5px dashed rgba(255, 253, 248, 0.35);
+      border-radius: 16px;
+      max-width: 440px;
+    }
+    .lb-empty-note code {
+      display: inline-block;
+      margin-top: 8px;
+      background: rgba(255, 253, 248, 0.14);
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 0.85rem;
+    }
+
+    /* ================= FLOATING TOOLS (슬롯 경로 확인 & 로컬 테스트) ================= */
+    .floating-tools {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 120;
+      display: flex;
+      gap: 8px;
+    }
+    .tool-fab {
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 10px 15px;
+      border-radius: 999px;
+      background: var(--ink);
+      color: #FFFDF8;
+      box-shadow: 0 10px 24px -8px rgba(47, 41, 34, 0.5);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+    .tool-fab:hover { transform: translateY(-2px); }
+    .tool-fab.active { background: var(--bridge); }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--ink);
+      color: #FFFDF8;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 10px 18px;
+      border-radius: 999px;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 300;
+      white-space: nowrap;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* ================= RESPONSIVE ================= */
+    @media (max-width: 980px) {
+      .hero-content { grid-template-columns: 1fr; padding: 120px 0 96px; }
+      .hero-meta-card { justify-self: start; }
+      .about-grid, .room-opener, .design-card, .design-card.is-solo { grid-template-columns: 1fr; }
+      .resume-grid { grid-template-columns: 1fr 1fr; }
+      .toc-grid { grid-template-columns: repeat(2, 1fr); }
+      .bridge-wrap { width: 170px; bottom: -54px; right: 2%; }
+    }
+    @media (max-width: 680px) {
+      .container { width: calc(100% - 32px); }
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 16px;
+        right: 16px;
+        flex-direction: column;
+        align-items: stretch;
+        background: var(--bg-card);
+        padding: 12px;
+        border-radius: var(--radius-md);
+        box-shadow: var(--shadow-soft);
+        border: 1px solid var(--line);
+      }
+      .nav-links.open { display: flex; }
+      .site-nav:not(.scrolled) .nav-links a { color: var(--ink); text-shadow: none; }
+      .nav-toggle { display: flex; }
+      .section, .room-section { padding: 64px 0; }
+      .about-concepts, .resume-grid { grid-template-columns: 1fr; }
+      .toc-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
+      .toc-card { padding: 20px 12px; }
+      .toc-circle { width: 88px; height: 88px; }
+      .design-card, .design-card.is-solo { padding: 18px; gap: 20px; }
+      .sub-pair-grid { gap: 8px; }
+      .floating-tools { right: 12px; bottom: 12px; }
+      .tool-fab { font-size: 0.72rem; padding: 9px 13px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="global-texture" aria-hidden="true"></div>
+  <input type="file" id="hidden-file-picker" accept="image/*" style="display:none" />
+
+  <!-- ================= HEADER / NAV ================= -->
+  <header class="site-nav" id="site-nav">
+    <div class="container nav-inner">
+      <a href="#home" class="brand-mark">
+        <span class="brand-dot"></span>
+        WAVES OF GRAPHIC
+      </a>
+      <button class="nav-toggle" id="nav-toggle" aria-label="메뉴 열기">☰</button>
+      <nav class="nav-links" id="nav-links">
+        <a href="#home" data-spy="home" class="active">Home</a>
+        <a href="#about" data-spy="about">About</a>
+        <a href="#rooms" data-spy="rooms">Rooms</a>
+        <a href="#room-01" data-spy="room-01">01. 거실</a>
+        <a href="#room-02" data-spy="room-02">02. 주방</a>
+        <a href="#room-03" data-spy="room-03">03. 놀이방</a>
+        <a href="#room-04" data-spy="room-04">04. 휴식방</a>
+        <a href="#contact" data-spy="contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ================= 00. COVER / HERO ================= -->
+    <section class="hero" id="home">
+      <div class="hero-bg-wrap" id="hero-bg-slot"></div>
+      <div class="hero-scrim"></div>
+
+      <div class="container hero-content">
+        <div>
+          <div class="hero-kicker">Keimyung University · Textile Pattern Portfolio</div>
+          <h1 class="hero-title">
+            <span class="outline">WAVES OF</span>
+            <span class="outline">GRAPHIC</span>
+            PATTERN<br />HOUSE
+          </h1>
+          <p class="hero-sub" id="hero-subtitle"></p>
+          <div class="hero-actions">
+            <a href="#rooms" class="btn btn-primary">4개의 방 둘러보기 →</a>
+            <a href="#about" class="btn btn-ghost-light">디자이너 소개</a>
+          </div>
+        </div>
+
+        <aside class="hero-meta-card">
+          <div class="meta-label">Portfolio Index</div>
+          <h3>네 개의 방, 열다섯 개의 패턴</h3>
+          <p>거실·주방·놀이방·휴식방의 공기를 닮은 그래픽 패턴 15작품과 배색·서브디자인 변주를 한곳에 모았습니다.</p>
+          <div class="hero-meta-pills">
+            <span>거실 4 · Main+2</span>
+            <span>주방 4 · Main+2</span>
+            <span>놀이방 4 · Main+2</span>
+            <span>휴식방 3 · Solo</span>
+          </div>
+        </aside>
+      </div>
+
+      <!-- 경계를 넘나드는 브릿지 그래픽 (SVG 기본 / 필요 시 images/bridge_01.png 로 교체 가능) -->
+      <div class="bridge-wrap" aria-hidden="true">
+        <svg viewBox="0 0 320 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M275 8C236 10 218 52 232 82C246 112 206 146 160 124C116 103 82 140 94 182C102 208 66 218 32 198C12 186 18 158 40 162"
+                stroke="#C95B3A" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M286 144C268 122 296 86 276 62C258 40 282 16 306 24"
+                stroke="#A8452A" stroke-width="14" stroke-linecap="round"/>
+          <circle cx="152" cy="126" r="5.5" fill="#F3EDE2"/>
+          <circle cx="176" cy="133" r="4" fill="#F3EDE2"/>
+          <circle cx="231" cy="70" r="5" fill="#F3EDE2"/>
+          <circle cx="101" cy="158" r="4.5" fill="#F3EDE2"/>
+          <circle cx="80" cy="197" r="4" fill="#F3EDE2"/>
+          <circle cx="277" cy="64" r="3.5" fill="#F3EDE2"/>
+        </svg>
+      </div>
+    </section>
+
+    <!-- ================= 01. ABOUT ME (내 소개) ================= -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="about-grid">
+          <div class="about-photo-stage">
+            <div class="about-photo-bg"></div>
+            <div class="about-photo-frame" id="profile-photo-slot"></div>
+          </div>
+
+          <div>
+            <div class="eyebrow">00 · About Me</div>
+            <div class="about-name-row">
+              <h2 id="profile-name">박채훈</h2>
+              <span id="profile-name-en">PARK CHAEHUN</span>
+            </div>
+            <p class="about-story" id="profile-intro"></p>
+            <div class="about-concepts" id="profile-concepts"></div>
+            <div class="skill-tags" id="profile-skills"></div>
+          </div>
+        </div>
+
+        <div class="resume-grid" id="resume-grid"></div>
+      </div>
+    </section>
+
+    <!-- ================= 02. FOUR ROOMS INDEX (Icons.jfif 4열 원형 목차) ================= -->
+    <section class="section band" id="rooms">
+      <div class="container">
+        <div class="toc-header">
+          <div class="eyebrow" style="justify-content:center;">Contents · 4 Rooms</div>
+          <p id="toc-lead"></p>
+        </div>
+        <div class="toc-grid" id="toc-grid"></div>
+      </div>
+    </section>
+
+    <!-- ================= 03. FOUR ROOMS CONTENT ================= -->
+    <div id="rooms-container"></div>
+  </main>
+
+  <!-- ================= 04. OUTRO / CONTACT ================= -->
+  <footer class="outro" id="contact">
+    <div class="container">
+      <div class="outro-divider" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 10.5L12 3l9 7.5"></path>
+          <path d="M5.5 9.5V20h13V9.5"></path>
+          <path d="M10 20v-5h4v5"></path>
+        </svg>
+      </div>
+      <p class="outro-quote" id="outro-quote"></p>
+      <div class="outro-contact" id="outro-contact"></div>
+      <div class="outro-legal" id="outro-legal"></div>
+    </div>
+  </footer>
+
+  <!-- ================= LIGHTBOX (1x1 + 2x2 리피트 타일링 + 목업 전환) ================= -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="패턴 확대 보기">
+    <div class="lb-top">
+      <div class="lb-title-group">
+        <strong id="lb-title"></strong>
+        <span id="lb-subtitle"></span>
+      </div>
+      <div class="lb-controls" id="lb-controls"></div>
+      <button class="lb-close" id="lb-close" aria-label="닫기">✕</button>
+    </div>
+    <div class="lb-stage" id="lb-stage"></div>
+  </div>
+
+  <!-- ================= FLOATING SLOT INSPECTOR ================= -->
+  <div class="floating-tools">
+    <button class="tool-fab" id="toggle-slot-guide" title="모든 이미지 슬롯의 파일명을 화면에 표시하고 로컬 이미지를 바로 테스트해 볼 수 있습니다.">
+      <span>이미지 슬롯 경로 보기</span>
+    </button>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <!-- =========================================================================
+       ★★★ 여기만 수정하세요! (PORTFOLIO_DATA) ★★★
+       제목·설명·라벨·컬러칩·연락처·이미지 파일 경로를 모두 이 블록 한 곳에서 관리합니다.
+       images/ 폴더에 파일명만 맞춰 넣으면 HTML을 건드리지 않고도 자동 반영됩니다.
+  ========================================================================= -->
+  <script>
+    const PORTFOLIO_DATA = {
+      cover: {
+        image: 'images/cover_bg.jpg',
+        ratioLabel: '권장 16:9 가로형 (1920×1080)',
+        subtitle: '관찰과 균형, 생동감으로 완성한 그래픽 패턴을 거실·주방·놀이방·휴식방 네 개의 공간으로 엮었습니다.'
+      },
+
+      profile: {
+        nameKo: '박채훈',
+        nameEn: 'PARK CHAEHUN',
+        photo: 'images/profile_me.jpg',
+        ratioLabel: '권장 4:4.6 세로형',
+        tel: '010 - 7736 - 7324',
+        email: 'chaehunn@naver.com',
+        address: '대구 달서구 학산로 2길 24',
+        intro: '서로 다른 모티프는 형태와 색, 반복의 리듬을 만나 각자의 그래픽 패턴으로 완성됩니다. 고대 이집트의 상징부터 꽃과 식물, 키즈 모티프까지 다양한 소재를 그래픽의 언어로 풀어내고, 원단과 인테리어 아이템에 적용해 공간 안에서 살아나는 색과 분위기를 탐구합니다.',
+        concepts: [
+          {
+            label: 'FORM · COLOR · RHYTHM',
+            text: '다양한 소재를 형태와 색, 반복의 리듬으로 재해석하고 실제 제품과 공간에 놓였을 때의 분위기까지 함께 설계합니다.'
+          },
+          {
+            label: 'FRAMED BY GEOMETRY',
+            text: '바우하우스의 기하학적 조형 원리(원·삼각형·사각형)에서 영감을 얻어 작품의 프레임과 리듬을 정돈했습니다.'
+          }
+        ],
+        skills: ['Adobe Photoshop', 'Adobe Illustrator', 'Adobe Premiere Pro', 'Adobe Lightroom'],
+        resumeColumns: [
+          {
+            title: 'Education & Military',
+            items: [
+              { date: '2021. 03 ~ 2027. 02', text: '계명대학교 텍스타일디자인과' },
+              { date: '2018. 03 ~ 2021. 02', text: '영남고등학교' },
+              { date: '2022. 02 ~ 2023. 08', text: '육군 병장 만기전역 (지휘관 차량 운전병 1호차)' }
+            ]
+          },
+          {
+            title: 'Awards & Licenses',
+            items: [
+              { date: '2025. 07. 25', text: '2025 커뮤니케이션디자인국제공모전 입선' },
+              { date: '2024. 12. 30', text: '국제사이버디자인트렌드공모전 입선' },
+              { date: '2024. 09. 13', text: 'GTQ그래픽기술자격 1급' },
+              { date: '2020. 12. 09', text: '1종보통 운전면허' }
+            ]
+          },
+          {
+            title: 'Experience',
+            items: [
+              { date: 'DP팀', text: '계명대학교 졸업준비위원회 DP팀 팀원' },
+              { date: '전시', text: 'PID(대구국제섬유박람회) 계명대학교 전시 부스 제작·설치 및 운영' },
+              { date: '2025 2학기', text: '계명대학교 K-circle 학습동아리 팀장 (스크린 기법 재료·공정 이해)' },
+              { date: '캡스톤', text: '동성로이음파트너스 — 맛집 지도 기반 디자인 제품 개발' }
+            ]
+          }
+        ]
+      },
+
+      tocLead: '이 포트폴리오는 패턴을 <strong>네 개의 방</strong>에 담았습니다.<br />각 방을 클릭하면 공간의 무드와 수록 디자인으로 바로 이동합니다.',
+
+      outro: {
+        quote: '취향은 저마다 달라도, 공간의 공기를 기분 좋게 바꾸는 패턴 하나쯤은 꼭 어울릴 거예요.',
+        copyrightEn: 'All pattern designs are original works by Park Chae Hun. Product mockups were visualized using AI.',
+        copyrightKo: '본 포트폴리오의 모든 패턴은 오리지널 디자인이며, 제품 목업 이미지는 AI를 활용해 시각화했습니다.'
+      },
+
+      /* =====================================================================
+         4개의 방(챕터) & 15개 작품 데이터
+         - Ch.01~03: 각 4작품, hasSubs: true  → 메인 1 + 추가 2(sub1, sub2) + 목업 1
+         - Ch.04:    3작품,   hasSubs: false → 메인 1 단독 + 목업 1
+         - isDraft: true 로 표시된 항목은 PDF 원문 텍스트가 미추출되어 수정이 필요한 자리입니다.
+      ===================================================================== */
+      rooms: [
+        /* -------------------- CH.01 거실 (Ancient Wave) -------------------- */
+        {
+          id: 'room-01',
+          num: '01',
+          nameKo: '거실',
+          nameEn: 'Living Room',
+          series: 'Ancient Wave',
+          seriesSub: 'Egyptian Amulets · Dense, Symbolic Graphics',
+          accent: '#D96B4F',
+          soft: '#F2DDD6',
+          hasSubs: true,
+          tocIcon: 'images/toc_01_living.png',
+          tocDesc: '밀도 높은 고대 이집트 상징 그래픽으로 공간의 중심을 잡는 거실',
+          openerPhoto: 'images/room_01_photo.jpg',
+          openerFabric: 'images/room_01_fabric.jpg',
+          copy: '고대 이집트의 신성한 상징과 밀도 높은 기하학적 리듬을 담아, 쿠션·드레이프·포인트 패브릭처럼 거실의 중심을 잡는 컬렉션입니다.',
+          designs: [
+            {
+              code: 'P01',
+              titleKo: '거실 디자인 01 (제목 입력)',
+              titleEn: 'Ancient Wave 01',
+              desc: '[원문 설명을 여기에 입력하세요] PDF 이미지 기준 참고: 아누비스 다이아몬드 격자 패턴(레드·옐로우·블루 배색) 등 원하는 작품으로 매칭해 사용하세요.',
+              isDraft: true,
+              swatches: ['#C84B3E', '#E3B25C', '#2E5EA6', '#2B251B'],
+              main: 'images/p01_main.jpg',
+              sub1: 'images/p01_sub1.jpg',
+              sub1Label: '컬러웨이 / 서브 01',
+              sub2: 'images/p01_sub2.jpg',
+              sub2Label: '컬러웨이 / 서브 02',
+              mockup: 'images/p01_mockup.jpg',
+              mockupLabel: '적용 제품 목업 (예: 쿠션·커튼)'
+            },
+            {
+              code: 'P02',
+              titleKo: '거실 디자인 02 (제목 입력)',
+              titleEn: 'Ancient Wave 02',
+              desc: '[원문 설명을 여기에 입력하세요] PDF 이미지 기준 참고: 다크 올리브 바탕 고양이·매·코브라·파피루스 패턴 등 원하는 작품으로 매칭해 사용하세요.',
+              isDraft: true,
+              swatches: ['#2F2F1D', '#293E8A', '#B84B34', '#CBB078'],
+              main: 'images/p02_main.jpg',
+              sub1: 'images/p02_sub1.jpg',
+              sub1Label: '컬러웨이 / 서브 01',
+              sub2: 'images/p02_sub2.jpg',
+              sub2Label: '컬러웨이 / 서브 02',
+              mockup: 'images/p02_mockup.jpg',
+              mockupLabel: '적용 제품 목업'
+            },
+            {
+              code: 'P03',
+              titleKo: '거실 디자인 03 (제목 입력)',
+              titleEn: 'Ancient Wave 03',
+              desc: '[원문 설명을 여기에 입력하세요] 메인 패턴 1종과 컬러웨이 또는 서브디자인 2종, 제품 목업 1종이 배치되는 자리입니다.',
+              isDraft: true,
+              swatches: ['#C2714F', '#E2C99A', '#4B5B4A', '#2B251B'],
+              main: 'images/p03_main.jpg',
+              sub1: 'images/p03_sub1.jpg',
+              sub1Label: '컬러웨이 / 서브 01',
+              sub2: 'images/p03_sub2.jpg',
+              sub2Label: '컬러웨이 / 서브 02',
+              mockup: 'images/p03_mockup.jpg',
+              mockupLabel: '적용 제품 목업'
+            },
+            {
+              code: 'P04',
+              titleKo: '거실 디자인 04 (제목 입력)',
+              titleEn: 'Ancient Wave 04',
+              desc: '[원문 설명을 여기에 입력하세요] 메인 패턴 1종과 컬러웨이 또는 서브디자인 2종, 제품 목업 1종이 배치되는 자리입니다.',
+              isDraft: true,
+              swatches: ['#8A4A38', '#D7A755', '#3B5E73', '#EFE7D6'],
+              main: 'images/p04_main.jpg',
+              sub1: 'images/p04_sub1.jpg',
+              sub1Label: '컬러웨이 / 서브 01',
+              sub2: 'images/p04_sub2.jpg',
+              sub2Label: '컬러웨이 / 서브 02',
+              mockup: 'images/p04_mockup.jpg',
+              mockupLabel: '적용 제품 목업'
+            }
+          ]
+        },
+
+        /* -------------------- CH.02 주방 (Graphic Bloom) -------------------- */
+        {
+          id: 'room-02',
+          num: '02',
+          nameKo: '주방',
+          nameEn: 'Kitchen',
+          series: 'Graphic Bloom',
+          seriesSub: 'Flowers in Bold Shapes and Lines',
+          accent: '#7A9468',
+          soft: '#E0E7DA',
+          hasSubs: true,
+          tocIcon: 'images/toc_02_kitchen.png',
+          tocDesc: '꽃과 식물의 리듬으로 익숙한 식탁과 주방에 생기를 더하는 공간',
+          openerPhoto: 'images/room_02_photo.jpg',
+          openerFabric: 'images/room_02_fabric.jpg',
+          copy: '주방 패브릭과 오브제 위로 옮겨진 꽃과 식물의 리듬이 익숙한 일상 공간을 한층 산뜻한 생기로 채운다.',
+          designs: [
+            {
+              code: 'P05',
+              titleKo: '주방 디자인 01 (제목 입력)',
+              titleEn: 'Graphic Bloom 01',
+              desc: '[원문 설명을 여기에 입력하세요] 참고: 초록 바탕 꽃밭 속 숨은 고양이 패턴 및 펜던트 갓 목업과 매칭할 수 있는 자리입니다.',
+              isDraft: true,
+              swatches: ['#4C7346', '#F2D857', '#E7719D', '#8FC4EB'],
+              main: 'images/p05_main.jpg',
+              sub1: 'images/p05_sub1.jpg',
+              sub1Label: '컬러웨이 / 서브 01',
+              sub2: 'images/p05_sub2.jpg',
+              sub2Label: '컬러웨이 / 서브 02',
+              mockup: 'images/p05_mockup.jpg',
+              mockupLabel: '적용 제품 목업 (예: 조명 갓·러너)'
+            },
+            {
+              code: 'P06',
+              titleKo: '주방 디자인 02 (제목 입력)',
+              titleEn: 'Graphic Bloom 02',
+              desc: '[원문 설명을 여기에 입력하세요] 메인 패턴 1종과 컬러웨이 또는 서브디자인 2종, 제품 목업 1종이 배치되는 자리입니다.',
+              isDraft: true,
+              swatches: ['#7FA88E', '#E36F63', '#F5E6B8', '#3F5243'],
+              main: 'images/p06_main.jpg',
+              sub1: 'images/p06_sub1.jpg',
+              sub1Label: '컬러웨이 / 서브 01',
+              sub2: 'images/p06_sub2.jpg',
+              sub2Label: '컬러웨이 / 서브 02',
+              mockup: 'images/p06_mockup.jpg',
+              mockupLabel: '적용 제품 목업'
+            },
+            {
+              code: 'P07',
+              titleKo: '주방 디자인 03 (제목 입력)',
+              titleEn: 'Graphic Bloom 03',
+              desc: '[원문 설명을 여기에 입력하세요] 메인 패턴 1종과 컬러웨이 또는 서브디자인 2종, 제품 목업 1종이 배치되는 자리입니다.',
+              isDraft: true,
+              swatches: ['#CBD35F', '#F7F3E6', '#E4903D', '#4A6340'],
+              main: 'images/p07_main.jpg',
+              sub1: 'images/p07_sub1.jpg',
+              sub1Label: '컬러웨이 / 서브 01',
+              sub2: 'images/p07_sub2.jpg',
+              sub2Label: '컬러웨이 / 서브 02',
+              mockup: 'images/p07_mockup.jpg',
+              mockupLabel: '적용 제품 목업'
+            },
+            {
+              code: 'P08',
+              titleKo: '주방 디자인 04 (제목 입력)',
+              titleEn: 'Graphic Bloom 04',
+              desc: '[원문 설명을 여기에 입력하세요] 메인 패턴 1종과 컬러웨이 또는 서브디자인 2종, 제품 목업 1종이 배치되는 자리입니다.',
+              isDraft: true,
+              swatches: ['#8FA67B', '#DF866C', '#E8D9B5', '#4D473B'],
+              main: 'images/p08_main.jpg',
+              sub1: 'images/p08_sub1.jpg',
+              sub1Label: '컬러웨이 / 서브 01',
+              sub2: 'images/p08_sub2.jpg',
+              sub2Label: '컬러웨이 / 서브 02',
+              mockup: 'images/p08_mockup.jpg',
+              mockupLabel: '적용 제품 목업'
+            }
+          ]
+        },
+
+        /* -------------------- CH.03 놀이방 (Playful Wave) — 원문 4개 완비 -------------------- */
+        {
+          id: 'room-03',
+          num: '03',
+          nameKo: '놀이방',
+          nameEn: 'Playroom',
+          series: 'Playful Wave',
+          seriesSub: 'Playful Graphic Patterns for Kids',
+          accent: '#6488A4',
+          soft: '#DCE6EE',
+          hasSubs: true,
+          tocIcon: 'images/toc_03_play.png',
+          tocDesc: '유쾌한 움직임과 놀이의 순간이 통통 튀는 활기찬 키즈 공간',
+          openerPhoto: 'images/room_03_photo.jpg',
+          openerFabric: 'images/room_03_fabric.jpg',
+          copy: '아이의 방에 유쾌한 움직임과 놀이의 순간을 담아낸다.',
+          designs: [
+            {
+              code: 'P09',
+              titleKo: '동물 친구들의 줄사다리 놀이',
+              titleEn: "Animal Friends' Rope Ladder Play",
+              desc: '따뜻한 살구빛 바탕 위에 사자와 곰, 기린 등 동물 친구들이 줄사다리 놀이를 즐기는 모습을 반복해 담았습니다. 화면을 가로지르는 붉은 줄과 밝은 색의 옷, 자유로운 동작이 어우러져 활기찬 움직임을 만듭니다. 손으로 그린 듯한 선과 친근한 캐릭터로 친구들과 함께하는 놀이의 즐거움을 표현했습니다.',
+              isDraft: false,
+              swatches: ['#F3C9A4', '#D64C3F', '#E9B546', '#4E7AA6'],
+              main: 'images/p09_main.jpg',
+              sub1: 'images/p09_sub1.jpg',
+              sub1Label: '컬러웨이 / 서브 01',
+              sub2: 'images/p09_sub2.jpg',
+              sub2Label: '컬러웨이 / 서브 02',
+              mockup: 'images/p09_mockup.jpg',
+              mockupLabel: '적용 제품 목업'
+            },
+            {
+              code: 'P10',
+              titleKo: '토끼들의 폴짝 시간',
+              titleEn: 'Bunny Jump Time',
+              desc: '토끼들이 뜀틀을 넘고 뛰어오르는 순간을 반복해 담은 키즈 패턴입니다. 빨강·노랑·파랑의 기하학적 형태가 운동기구와 주변 요소로 어우러지고, 토끼들의 다양한 자세와 흰 움직임 선이 활기찬 리듬을 만듭니다. 토끼들의 움직임을 따라가며 놀이의 재미를 발견할 수 있습니다.',
+              isDraft: false,
+              swatches: ['#B4E3F0', '#EB7C2A', '#B82B2E', '#3A89C9'],
+              main: 'images/p10_main.jpg',
+              sub1: 'images/p10_sub1.jpg',
+              sub1Label: '컬러웨이 / 서브 01',
+              sub2: 'images/p10_sub2.jpg',
+              sub2Label: '컬러웨이 / 서브 02',
+              mockup: 'images/p10_mockup.jpg',
+              mockupLabel: '적용 제품 목업'
+            },
+            {
+              code: 'P11',
+              titleKo: '터널 속 작은 모험',
+              titleEn: 'Little Tunnel Adventures',
+              desc: '알록달록한 터널과 그 안팎에서 노는 동물 친구들의 모습을 반복해 담았습니다. 빨강·노랑·파랑 줄무늬 터널이 패턴에 경쾌한 색의 리듬을 만들고, 기어가고 뛰어나오는 캐릭터들의 동작이 놀이의 생동감을 더합니다. 터널을 통과하며 새로운 공간을 탐험하는 아이들의 호기심과 즐거움을 그래픽적으로 표현했습니다.',
+              isDraft: false,
+              swatches: ['#7ED7BE', '#C92F2F', '#F0A42F', '#2E70B8'],
+              main: 'images/p11_main.jpg',
+              sub1: 'images/p11_sub1.jpg',
+              sub1Label: '컬러웨이 / 서브 01',
+              sub2: 'images/p11_sub2.jpg',
+              sub2Label: '컬러웨이 / 서브 02',
+              mockup: 'images/p11_mockup.jpg',
+              mockupLabel: '적용 제품 목업 (예: 퀼팅 패브릭)'
+            },
+            {
+              code: 'P12',
+              titleKo: '블록 위의 균형 놀이',
+              titleEn: 'Balancing on Blocks',
+              desc: '동물 친구들이 알록달록한 블록 위에서 균형을 잡는 모습을 반복해 담았습니다. 알록달록한 블록과 다양한 동작의 캐릭터가 경쾌한 리듬을 만들고, 굵은 윤곽선과 선명한 색 대비가 그래픽적인 인상을 더합니다. 중심을 잡는 놀이의 즐거움과 활기찬 에너지를 표현했습니다.',
+              isDraft: false,
+              swatches: ['#63EA2D', '#EA8438', '#C546CE', '#3D89C8'],
+              main: 'images/p12_main.jpg',
+              sub1: 'images/p12_sub1.jpg',
+              sub1Label: '컬러웨이 / 서브 01',
+              sub2: 'images/p12_sub2.jpg',
+              sub2Label: '컬러웨이 / 서브 02',
+              mockup: 'images/p12_mockup.jpg',
+              mockupLabel: '적용 제품 목업'
+            }
+          ]
+        },
+
+        /* -------------------- CH.04 휴식방 (Pastel Pals) — 단독 3개 -------------------- */
+        {
+          id: 'room-04',
+          num: '04',
+          nameKo: '휴식방',
+          nameEn: 'Rest Room',
+          series: 'Pastel Pals',
+          seriesSub: 'Gentle pastel patterns with charming animal characters',
+          accent: '#8F8299',
+          soft: '#EAE4EE',
+          hasSubs: false,
+          tocIcon: 'images/toc_04_rest.png',
+          tocDesc: '파스텔 색감과 다정한 동물 이야기로 고요한 온기를 채우는 쉼의 방',
+          openerPhoto: 'images/room_04_photo.jpg',
+          openerFabric: 'images/room_04_fabric.jpg',
+          copy: '부드러운 파스텔 색감과 다정한 동물 친구들이 머무는 공간에 고요한 쉼의 온기를 채운다.',
+          designs: [
+            {
+              code: 'P13',
+              titleKo: '나뭇가지 위의 느긋한 하루',
+              titleEn: 'A Slow Day in the Trees',
+              desc: '연한 민트빛 바탕 위에 나무늘보와 나무가 있는 풍경을 가로 방향으로 반복한 패턴입니다. 가지에 매달리거나 편안히 쉬는 나무늘보의 모습과 작은 나무들이 어우러져 잔잔한 리듬을 만듭니다. 부드러운 수채화 질감과 은은한 색감으로 숲속의 평온하고 느긋한 분위기를 담았습니다.',
+              isDraft: false,
+              swatches: ['#CBE3DA', '#99B5A0', '#BFA892', '#EFECE3'],
+              main: 'images/p13_main.jpg',
+              mockup: 'images/p13_mockup.jpg',
+              mockupLabel: '적용 제품 목업'
+            },
+            {
+              code: 'P14',
+              titleKo: '꿀을 찾아 바쁜 하루',
+              titleEn: 'A Busy Day for Honey',
+              desc: '벌집 사이를 바쁘게 오가는 곰과 벌, 꿀단지와 벌집을 반복해 담은 패턴입니다. 꿀을 찾고 나누는 곰돌이들의 다양한 움직임이 장면마다 작은 이야기를 만들고, 벌집 모양의 육각형이 패턴에 규칙적인 리듬을 더합니다.',
+              isDraft: false,
+              swatches: ['#F6EFE1', '#EBB95E', '#E3B4BD', '#8C7A6B'],
+              main: 'images/p14_main.jpg',
+              mockup: 'images/p14_mockup.jpg',
+              mockupLabel: '적용 제품 목업'
+            },
+            {
+              code: 'P15',
+              titleKo: '두더지들의 작은 작업실',
+              titleEn: "The Little Moles' Workshop",
+              desc: '[원문 설명 확인 후 입력] 부드러운 파스텔 톤과 따뜻한 그림 질감으로 안경 쓴 두더지와 작은 친구들의 일상을 담은 패턴 자리입니다.',
+              isDraft: true,
+              swatches: ['#EDE6E2', '#B7A7B8', '#C6D4C2', '#8D7D72'],
+              main: 'images/p15_main.jpg',
+              mockup: 'images/p15_mockup.jpg',
+              mockupLabel: '적용 제품 목업'
+            }
+          ]
+        }
+      ]
+    };
+
+    /* ================= SVG 아이콘 (이미지 미삽입 시 자동 표시) ================= */
+    const ROOM_ICONS = {
+      'room-01': `<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 26v-5a4 4 0 014-4h24a4 4 0 014 4v5"/><path d="M6 26h36v8a2 2 0 01-2 2H8a2 2 0 01-2-2v-8z"/><path d="M10 36v4M38 36v4"/><path d="M16 22h16"/></svg>`,
+      'room-02': `<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h24l-2 16H14l-2-16z"/><path d="M8 20h32M20 20v-4a4 4 0 018 0v4"/><path d="M19 10c0-2 2-3 2-5M27 10c0-2 2-3 2-5"/></svg>`,
+      'room-03': `<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="24" width="14" height="14" rx="2"/><rect x="26" y="24" width="14" height="14" rx="2"/><path d="M24 8l9 12H15L24 8z"/></svg>`,
+      'room-04': `<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M31 32a11 11 0 11-12-18 9 9 0 0012 18z"/><path d="M34 12v4M32 14h4M39 20v3M37.5 21.5h3"/></svg>`
+    };
+    const GENERIC_SHAPE = `<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="7" width="30" height="26" rx="4"/><circle cx="14" cy="16" r="3"/><path d="M8 29l8-7 6 5 5-4 5 6"/></svg>`;
+
+    /* ================= 헬퍼: 스마트 이미지 슬롯 HTML 생성 ================= */
+    const slotRegistry = new Map();
+    let slotCounter = 0;
+
+    function createSlot({ src, label, ratio = '4:3', accent = '', bg = '', icon = GENERIC_SHAPE, clickable = false, lbMeta = null }) {
+      const id = 'slot-' + (++slotCounter);
+      slotRegistry.set(id, { src, label, ratio, clickable, lbMeta, resolvedSrc: src });
+      const styleVars = [
+        accent ? `--slot-accent:${accent}` : '',
+        bg ? `--slot-bg:${bg}` : ''
+      ].filter(Boolean).join(';');
+
+      return `
+        <div class="media-slot ${clickable ? 'is-clickable' : ''}" id="${id}" data-src="${src}" style="${styleVars}">
+          <div class="slot-debug-badge">
+            <span class="dbg-chip">${src}</span>
+            <span class="dbg-test-btn">미리보기</span>
+          </div>
+          <img src="${src}" alt="${label}" loading="lazy"
+               onload="this.parentElement.classList.remove('is-missing')"
+               onerror="this.parentElement.classList.add('is-missing')" />
+          <div class="slot-placeholder">
+            <span class="ph-shape">${icon}</span>
+            <span class="ph-label">${label}</span>
+            <span class="ph-file">${src}</span>
+            <span class="ph-ratio">${ratio}</span>
+          </div>
+          ${clickable ? '<span class="slot-zoom-hint">크게 보기 / 2×2 리피트 ↗</span>' : ''}
+        </div>
+      `;
+    }
+
+    /* ================= 전체 페이지 렌더링 ================= */
+    function renderPortfolio() {
+      const D = PORTFOLIO_DATA;
+
+      // Hero
+      document.getElementById('hero-subtitle').textContent = D.cover.subtitle;
+      document.getElementById('hero-bg-slot').innerHTML = createSlot({
+        src: D.cover.image,
+        label: '표지 배경 이미지',
+        ratio: D.cover.ratioLabel
+      });
+
+      // Profile
+      document.getElementById('profile-photo-slot').innerHTML = createSlot({
+        src: D.profile.photo,
+        label: '프로필 / 작업실 무드컷',
+        ratio: D.profile.ratioLabel,
+        accent: '#D96B4F',
+        bg: '#E8DFCE'
+      });
+      document.getElementById('profile-name').textContent = D.profile.nameKo;
+      document.getElementById('profile-name-en').textContent = D.profile.nameEn;
+      document.getElementById('profile-intro').textContent = D.profile.intro;
+      document.getElementById('profile-concepts').innerHTML = D.profile.concepts.map(c => `
+        <div class="concept-box">
+          <strong>${c.label}</strong>
+          <p>${c.text}</p>
+        </div>
+      `).join('');
+      document.getElementById('profile-skills').innerHTML = D.profile.skills.map(s => `<span>${s}</span>`).join('');
+
+      document.getElementById('resume-grid').innerHTML = D.profile.resumeColumns.map(col => `
+        <div class="resume-card">
+          <h4>${col.title}</h4>
+          <ul class="resume-list">
+            ${col.items.map(it => `<li><span class="date">${it.date}</span>${it.text}</li>`).join('')}
+          </ul>
+          ${col.title === 'Experience' ? `
+            <div class="contact-mini">
+              <span><strong>TEL.</strong> ${D.profile.tel}</span>
+              <span><strong>EMAIL.</strong> ${D.profile.email}</span>
+              <span><strong>ADDR.</strong> ${D.profile.address}</span>
+            </div>` : ''}
+        </div>
+      `).join('');
+
+      // 4-Column Rooms Index
+      document.getElementById('toc-lead').innerHTML = D.tocLead;
+      document.getElementById('toc-grid').innerHTML = D.rooms.map(r => `
+        <a href="#${r.id}" class="toc-card" style="--room-accent:${r.accent}; --room-soft:${r.soft};">
+          <div class="toc-circle">
+            ${createSlot({
+              src: r.tocIcon,
+              label: r.nameKo,
+              ratio: '1:1 원형 아이콘/크롭',
+              accent: r.accent,
+              bg: r.soft,
+              icon: ROOM_ICONS[r.id]
+            })}
+          </div>
+          <div class="toc-num">ROOM ${r.num}</div>
+          <h3>${r.nameKo}</h3>
+          <div class="toc-en">${r.nameEn} · ${r.series}</div>
+          <p class="toc-desc">${r.tocDesc}</p>
+          <span class="toc-count">${r.designs.length} Designs · ${r.hasSubs ? 'Main + 2' : 'Solo'}</span>
+        </a>
+      `).join('');
+
+      // Rooms & Designs
+      const roomsEl = document.getElementById('rooms-container');
+      roomsEl.innerHTML = D.rooms.map((r, rIdx) => {
+        const nextRoom = D.rooms[rIdx + 1];
+        return `
+          <section class="room-section" id="${r.id}" style="--room-accent:${r.accent}; --room-soft:${r.soft};">
+            <div class="container">
+              <!-- 방 간지 (Room Opener) -->
+              <div class="room-opener">
+                <div class="room-opener-left">
+                  <div class="room-color-block"></div>
+                  <div class="room-photo-mat">
+                    <div class="room-badge-num">${r.num}</div>
+                    ${createSlot({
+                      src: r.openerPhoto,
+                      label: `${r.nameKo} 공간 인테리어 사진`,
+                      ratio: '권장 16:10 가로형',
+                      accent: r.accent,
+                      bg: r.soft
+                    })}
+                  </div>
+                  <div class="room-opener-meta">
+                    <div class="room-title-row">
+                      <h2>${r.nameKo}</h2>
+                      <span class="en">${r.nameEn}</span>
+                    </div>
+                    <div class="room-series-tag">
+                      <span>${r.series}</span> ${r.seriesSub}
+                    </div>
+                    <p class="room-copy">${r.copy}</p>
+                    <div class="room-index-pills">
+                      ${r.designs.map(d => `<a href="#design-${d.code}">${d.code} · ${d.titleKo.replace(' (제목 입력)', '')}</a>`).join('')}
+                    </div>
+                  </div>
+                </div>
+
+                <div class="room-hero-fabric">
+                  ${createSlot({
+                    src: r.openerFabric,
+                    label: `${r.nameKo} 대표 패브릭 드레이프/원단`,
+                    ratio: '권장 4:3.4',
+                    accent: r.accent,
+                    bg: r.soft,
+                    clickable: true,
+                    lbMeta: { roomId: r.id, designCode: null, variant: 'opener', title: `${r.num}. ${r.nameKo} (${r.series})`, sub: '대표 패브릭', src: r.openerFabric }
+                  })}
+                </div>
+              </div>
+
+              <!-- 작품 상세 카드 리스트 -->
+              <div class="designs-stack">
+                ${r.designs.map(d => renderDesignCard(r, d)).join('')}
+              </div>
+
+              <div class="next-room-bar">
+                ${nextRoom
+                  ? `<a href="#${nextRoom.id}" class="next-room-link">다음 방: ${nextRoom.num}. ${nextRoom.nameKo} (${nextRoom.nameEn}) →</a>`
+                  : `<a href="#contact" class="next-room-link">연락처 &amp; 엔딩으로 →</a>`
+                }
+              </div>
+            </div>
+          </section>
+        `;
+      }).join('');
+
+      // Outro
+      document.getElementById('outro-quote').textContent = `"${D.outro.quote}"`;
+      document.getElementById('outro-contact').innerHTML = `
+        <button class="contact-pill" onclick="copyText('${D.profile.email}', '이메일이 복사되었습니다: ${D.profile.email}')">✉ ${D.profile.email}</button>
+        <button class="contact-pill" onclick="copyText('${D.profile.tel}', '전화번호가 복사되었습니다')">☎ ${D.profile.tel}</button>
+        <span class="contact-pill" style="cursor:default;">⌂ ${D.profile.address}</span>
+      `;
+      document.getElementById('outro-legal').innerHTML = `
+        ${D.outro.copyrightEn}<br />
+        ${D.outro.copyrightKo}<br />
+        © 2026 Park Chae Hun. All rights reserved.
+      `;
+
+      bindSlotInteractions();
+    }
+
+    function renderDesignCard(r, d) {
+      const hasSubs = r.hasSubs;
+      const swatchHtml = (d.swatches || []).map(hex =>
+        `<button class="swatch-dot" style="background:${hex}" title="${hex} 복사" onclick="copyText('${hex}', '컬러 코드 복사됨: ${hex}')"></button>`
+      ).join('');
+
+      return `
+        <article class="design-card ${hasSubs ? '' : 'is-solo'}" id="design-${d.code}">
+          <div class="design-media-col">
+            <div class="main-pattern-box">
+              <span class="corner-tag">MAIN PATTERN</span>
+              ${createSlot({
+                src: d.main,
+                label: `${d.code} 메인 패턴`,
+                ratio: '권장 4:3.2 또는 정사각형',
+                accent: r.accent,
+                bg: r.soft,
+                clickable: true,
+                lbMeta: { roomId: r.id, designCode: d.code, variant: 'main' }
+              })}
+            </div>
+
+            ${hasSubs ? `
+              <div class="sub-pair-grid">
+                <div class="sub-slot-card">
+                  <div class="sub-slot-frame">
+                    ${createSlot({
+                      src: d.sub1,
+                      label: `${d.code} 추가 이미지 1`,
+                      ratio: '컬러웨이/서브 1',
+                      accent: r.accent,
+                      bg: r.soft,
+                      clickable: true,
+                      lbMeta: { roomId: r.id, designCode: d.code, variant: 'sub1' }
+                    })}
+                  </div>
+                  <div class="sub-slot-caption">
+                    <strong>01 · ${d.sub1Label}</strong>
+                    <span>${d.sub1.split('/').pop()}</span>
+                  </div>
+                </div>
+
+                <div class="sub-slot-card">
+                  <div class="sub-slot-frame">
+                    ${createSlot({
+                      src: d.sub2,
+                      label: `${d.code} 추가 이미지 2`,
+                      ratio: '컬러웨이/서브 2',
+                      accent: r.accent,
+                      bg: r.soft,
+                      clickable: true,
+                      lbMeta: { roomId: r.id, designCode: d.code, variant: 'sub2' }
+                    })}
+                  </div>
+                  <div class="sub-slot-caption">
+                    <strong>02 · ${d.sub2Label}</strong>
+                    <span>${d.sub2.split('/').pop()}</span>
+                  </div>
+                </div>
+              </div>
+            ` : ''}
+          </div>
+
+          <div class="design-info-col">
+            <div class="design-header-meta">
+              <span class="design-code">${r.num} · ${r.nameKo} / ${d.code}</span>
+              ${d.isDraft ? '<span class="draft-badge">원문 제목·설명 입력 자리</span>' : ''}
+            </div>
+            <h3>${d.titleKo}</h3>
+            <p class="design-en">${d.titleEn}</p>
+            <p class="design-desc">${d.desc}</p>
+
+            <div class="palette-row">
+              <span class="label">Palette</span>
+              ${swatchHtml}
+            </div>
+
+            <div class="mockup-box">
+              <div class="mockup-label-row">
+                <strong>Product Mockup</strong>
+                <span>${d.mockupLabel}</span>
+              </div>
+              <div class="mockup-frame">
+                ${createSlot({
+                  src: d.mockup,
+                  label: `${d.code} 제품 목업`,
+                  ratio: '권장 16:10 가로형',
+                  accent: r.accent,
+                  bg: '#EAE2D3',
+                  clickable: true,
+                  lbMeta: { roomId: r.id, designCode: d.code, variant: 'mockup' }
+                })}
+              </div>
+              <div class="card-actions">
+                <button class="mini-btn accent" onclick="openDesignLightbox('${r.id}', '${d.code}', 'main', 'single')">확대 보기</button>
+                <button class="mini-btn" onclick="openDesignLightbox('${r.id}', '${d.code}', 'main', 'repeat')">2×2 리피트 타일링</button>
+                ${hasSubs ? `<button class="mini-btn" onclick="openDesignLightbox('${r.id}', '${d.code}', 'sub1', 'single')">추가 1·2 비교</button>` : ''}
+              </div>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    /* ================= 슬롯 클릭 (라이트박스 OR 로컬 미리보기) ================= */
+    let activeSlotForUpload = null;
+    const filePicker = document.getElementById('hidden-file-picker');
+
+    function bindSlotInteractions() {
+      slotRegistry.forEach((info, id) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.addEventListener('click', (e) => {
+          if (document.body.classList.contains('show-slot-guide')) {
+            e.preventDefault();
+            e.stopPropagation();
+            activeSlotForUpload = id;
+            filePicker.click();
+            return;
+          }
+          if (!info.clickable || !info.lbMeta) return;
+          if (info.lbMeta.variant === 'opener') {
+            openSingleSrcLightbox(info.lbMeta.title, info.lbMeta.sub, info.resolvedSrc);
+          } else {
+            openDesignLightbox(info.lbMeta.roomId, info.lbMeta.designCode, info.lbMeta.variant, 'single');
+          }
+        });
+      });
+    }
+
+    filePicker.addEventListener('change', (e) => {
+      const file = e.target.files?.[0];
+      if (!file || !activeSlotForUpload) return;
+      const url = URL.createObjectURL(file);
+      const el = document.getElementById(activeSlotForUpload);
+      const info = slotRegistry.get(activeSlotForUpload);
+      if (el && info) {
+        const img = el.querySelector('img');
+        img.src = url;
+        info.resolvedSrc = url;
+        el.classList.remove('is-missing');
+        showToast(`임시 미리보기 적용됨 (${info.src} 파일로 저장하면 영구 반영)`);
+      }
+      filePicker.value = '';
+    });
+
+    /* ================= LIGHTBOX 로직 ================= */
+    const lbEl = document.getElementById('lightbox');
+    const lbTitle = document.getElementById('lb-title');
+    const lbSub = document.getElementById('lb-subtitle');
+    const lbControls = document.getElementById('lb-controls');
+    const lbStage = document.getElementById('lb-stage');
+
+    let lbState = { room: null, design: null, variant: 'main', mode: 'single', showSeams: true, customSrc: null };
+
+    function getResolvedSrcByDataPath(path) {
+      for (const [, info] of slotRegistry) {
+        if (info.src === path) return info.resolvedSrc || path;
+      }
+      return path;
+    }
+
+    function openSingleSrcLightbox(title, sub, src) {
+      lbState = { room: null, design: null, variant: 'custom', mode: 'single', showSeams: true, customSrc: src };
+      lbTitle.textContent = title;
+      lbSub.textContent = sub;
+      renderLightbox();
+      lbEl.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function openDesignLightbox(roomId, code, variant = 'main', mode = 'single') {
+      const room = PORTFOLIO_DATA.rooms.find(r => r.id === roomId);
+      const design = room?.designs.find(d => d.code === code);
+      if (!room || !design) return;
+      lbState = { room, design, variant, mode, showSeams: true, customSrc: null };
+      lbTitle.textContent = `${design.code} · ${design.titleKo}`;
+      lbSub.textContent = `${room.num}. ${room.nameKo} (${room.series}) · ${design.titleEn}`;
+      renderLightbox();
+      lbEl.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function renderLightbox() {
+      const { room, design, variant, mode, showSeams, customSrc } = lbState;
+      let targetPath = customSrc;
+      let tabsHtml = '';
+
+      if (design && room) {
+        const variants = [
+          { key: 'main', label: '메인 패턴', path: design.main },
+          ...(room.hasSubs ? [
+            { key: 'sub1', label: '추가 1', path: design.sub1 },
+            { key: 'sub2', label: '추가 2', path: design.sub2 }
+          ] : []),
+          { key: 'mockup', label: '제품 목업', path: design.mockup }
+        ];
+        const cur = variants.find(v => v.key === variant) || variants[0];
+        targetPath = getResolvedSrcByDataPath(cur.path);
+        tabsHtml = variants.map(v =>
+          `<button class="lb-btn ${v.key === variant ? 'active' : ''}" onclick="setLbVariant('${v.key}')">${v.label}</button>`
+        ).join('');
+      }
+
+      const modeHtml = `
+        <span style="width:1px;height:18px;background:rgba(255,255,255,0.22);margin:0 4px;"></span>
+        <button class="lb-btn ${mode === 'single' ? 'active' : ''}" onclick="setLbMode('single')">1×1 보기</button>
+        <button class="lb-btn ${mode === 'repeat' ? 'active' : ''}" onclick="setLbMode('repeat')">2×2 리피트</button>
+        ${mode === 'repeat' ? `<button class="lb-btn ${showSeams ? 'active' : ''}" onclick="toggleLbSeams()">이음새 선</button>` : ''}
+      `;
+      lbControls.innerHTML = tabsHtml + modeHtml;
+
+      const slotObj = [...slotRegistry.values()].find(s => s.resolvedSrc === targetPath || s.src === targetPath);
+      const imgElProbe = slotObj ? document.querySelector(`.media-slot[data-src="${slotObj.src}"]`) : null;
+      const isMissing = imgElProbe ? imgElProbe.classList.contains('is-missing') : false;
+
+      if (isMissing) {
+        lbStage.innerHTML = `
+          <div class="lb-empty-note">
+            <strong>아직 이미지가 넣기 전 상태입니다.</strong><br />
+            아래 경로에 파일을 저장하면 확대 보기와 2×2 리피트 미리보기가 바로 작동합니다.
+            <div><code>${slotObj?.src || targetPath}</code></div>
+          </div>
+        `;
+        return;
+      }
+
+      if (mode === 'repeat') {
+        lbStage.innerHTML = `
+          <div class="lb-repeat-grid ${showSeams ? 'show-seams' : ''}">
+            <div class="lb-repeat-tile" style="background-image:url('${targetPath}')"></div>
+            <div class="lb-repeat-tile" style="background-image:url('${targetPath}')"></div>
+            <div class="lb-repeat-tile" style="background-image:url('${targetPath}')"></div>
+            <div class="lb-repeat-tile" style="background-image:url('${targetPath}')"></div>
+          </div>
+        `;
+      } else {
+        lbStage.innerHTML = `<img class="lb-single-img" src="${targetPath}" alt="${lbTitle.textContent}" />`;
+      }
+    }
+
+    function setLbVariant(v) { lbState.variant = v; renderLightbox(); }
+    function setLbMode(m) { lbState.mode = m; renderLightbox(); }
+    function toggleLbSeams() { lbState.showSeams = !lbState.showSeams; renderLightbox(); }
+    function closeLightbox() { lbEl.classList.remove('open'); document.body.style.overflow = ''; }
+
+    document.getElementById('lb-close').addEventListener('click', closeLightbox);
+    lbEl.addEventListener('click', (e) => { if (e.target === lbEl || e.target === lbStage) closeLightbox(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLightbox(); });
+
+    /* ================= UI 인터랙션 (스크롤 스파이·복사·슬롯 인스펙터) ================= */
+    const siteNav = document.getElementById('site-nav');
+    const navLinks = document.getElementById('nav-links');
+    const navToggle = document.getElementById('nav-toggle');
+
+    navToggle.addEventListener('click', () => navLinks.classList.toggle('open'));
+    navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+    window.addEventListener('scroll', () => {
+      siteNav.classList.toggle('scrolled', window.scrollY > 40);
+      const ids = ['home', 'about', 'rooms', 'room-01', 'room-02', 'room-03', 'room-04', 'contact'];
+      let current = 'home';
+      const y = window.scrollY + 140;
+      ids.forEach(id => {
+        const sec = document.getElementById(id);
+        if (sec && sec.offsetTop <= y) current = id;
+      });
+      document.querySelectorAll('.nav-links a[data-spy]').forEach(a => {
+        a.classList.toggle('active', a.dataset.spy === current);
+      });
+    }, { passive: true });
+
+    const guideBtn = document.getElementById('toggle-slot-guide');
+    guideBtn.addEventListener('click', () => {
+      const active = document.body.classList.toggle('show-slot-guide');
+      guideBtn.classList.toggle('active', active);
+      guideBtn.querySelector('span').textContent = active ? '슬롯 확인 모드 끄기' : '이미지 슬롯 경로 보기';
+      showToast(active ? '아무 이미지 칸이나 클릭해 내 PC 이미지로 바로 미리보기 테스트할 수 있어요!' : '일반 보기 모드로 돌아왔습니다.');
+    });
+
+    function copyText(str, msg) {
+      navigator.clipboard?.writeText(str).then(() => showToast(msg)).catch(() => showToast(str));
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.remove('show'), 2600);
+    }
+
+    renderPortfolio();
+  </script>
+</body>
+</html>
