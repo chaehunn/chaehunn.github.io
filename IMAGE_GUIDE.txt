@@ -9,8 +9,8 @@
 [2] 이미지 파일명 체크리스트 (총 68개 기본 슬롯 + 배경 텍스처 1개 선택)
 
   ■ 공통 / 표지 / 프로필 / 4열 목차 (6개 + 선택 1개)
-    - images/bg_texture.jpg         (선택) 전체 배경 트래버틴·수제지 질감
-    - images/cover_bg.jpg           표지 배경 무드컷 (권장 16:9 가로형)
+    - images/bg_texture.jpg         (v2 기본 포함됨 · opacity 0.50 multiply) 전체 배경 트래버틴·수제지 질감
+    - images/cover_bg.jpg           (선택) v2에서는 PDF SVG 표지 기본 적용
     - images/profile_me.jpg         내 소개 프로필 / 작업실 무드컷 (권장 4:4.6 세로형)
     - images/toc_01_living.png      목차 원형 아이콘/패턴 크롭 — 01. 거실 (권장 1:1)
     - images/toc_02_kitchen.png     목차 원형 아이콘/패턴 크롭 — 02. 주방 (권장 1:1)

@@ -27,6 +27,11 @@
       --line-strong: rgba(47, 41, 34, 0.24);
       --bridge: #C95B3A;           /* 브릿지 그래픽 시그니처 테라코타 */
 
+      /* 표지(PDF Cover) 기하학 도형 시그니처 컬러 */
+      --coral: #E37251;
+      --mustard: #ECB94F;
+      --amber: #ECAC1F;
+
       /* 챕터별 뮤트 액센트 (PDF 원문 스프레드 톤 매칭) */
       --ch1: #D96B4F; --ch1-soft: #F2DDD6;   /* 01. 거실 (Ancient Wave) */
       --ch2: #7A9468; --ch2-soft: #E0E7DA;   /* 02. 주방 (Graphic Bloom) */
@@ -56,20 +61,25 @@
       margin: 0;
       font-family: var(--font-sans);
       color: var(--ink);
-      background-color: var(--bg-base);
+      background-color: transparent;
       line-height: 1.65;
       -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
       position: relative;
     }
 
-    /* 전체 배경 트래버틴·수제지 질감 레이어
-       (images/bg_texture.jpg 파일을 넣으면 자동으로 그 질감이 깔립니다) */
+    main, .outro {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* 전체 배경 트래버틴·수제지 질감 레이어 (images/bg_texture.jpg 0.50 multiply) */
     .global-texture {
       position: fixed;
       inset: 0;
-      z-index: -1;
+      z-index: 0;
       pointer-events: none;
+      background-color: var(--bg-base);
       background-image:
         radial-gradient(rgba(130, 108, 78, 0.055) 1px, transparent 0),
         radial-gradient(rgba(96, 78, 56, 0.035) 1px, transparent 0),
@@ -82,7 +92,7 @@
       position: absolute;
       inset: 0;
       background: url('images/bg_texture.jpg') center/cover no-repeat;
-      opacity: 0.22;
+      opacity: 0.50;
       mix-blend-mode: multiply;
     }
 
@@ -136,12 +146,12 @@
     }
     .site-nav:not(.scrolled) .brand-mark,
     .site-nav:not(.scrolled) .nav-links a {
-      color: #FFFDF8;
-      text-shadow: 0 1px 10px rgba(32, 26, 18, 0.45);
+      color: var(--ink);
+      text-shadow: none;
     }
     .site-nav:not(.scrolled) .nav-links a.active {
-      background: rgba(255, 253, 248, 0.92);
-      color: var(--ink);
+      background: var(--ink);
+      color: #FFFDF8;
       text-shadow: none;
     }
     .nav-links {
@@ -164,7 +174,11 @@
       background: rgba(47, 41, 34, 0.08);
     }
     .site-nav:not(.scrolled) .nav-links a:hover {
-      background: rgba(255, 253, 248, 0.22);
+      background: rgba(47, 41, 34, 0.08);
+    }
+    .site-nav:not(.scrolled) .nav-links a.active:hover {
+      background: var(--ink);
+      color: #FFFDF8;
     }
     .nav-links a.active {
       background: var(--ink);
@@ -311,186 +325,184 @@
       pointer-events: auto;
     }
 
-    /* ================= HERO / COVER SECTION ================= */
+    /* ================= HERO / COVER (PDF 표지 + 마우스 패럴랙스) ================= */
     .hero {
       position: relative;
-      min-height: 82vh;
+      min-height: 100svh;
       display: flex;
-      align-items: center;
-      overflow: visible;
-      background: #4E4539;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 96px 0 64px;
+      overflow: hidden;
+      background: transparent;
     }
-    .hero-bg-wrap {
+    .hero-geo {
       position: absolute;
       inset: 0;
+      pointer-events: none;
       overflow: hidden;
       z-index: 0;
     }
-    .hero-bg-wrap .media-slot {
-      width: 100%; height: 100%;
-      --slot-bg: #6A6355;
+    .hero-geo [data-px] {
+      --tx: 0px;
+      --ty: 0px;
+      --ptilt: 0deg;
+      --base-rot: 0deg;
+      transform: translate3d(var(--tx), var(--ty), 0) rotate(calc(var(--base-rot) + var(--ptilt)));
+      will-change: transform;
     }
-    .hero-bg-wrap .slot-placeholder {
-      border: none;
-      background:
-        radial-gradient(circle at 22% 28%, rgba(217, 107, 79, 0.28), transparent 45%),
-        radial-gradient(circle at 78% 72%, rgba(122, 148, 104, 0.3), transparent 48%),
-        linear-gradient(155deg, #565246 0%, #7C7362 52%, #474036 100%);
-      color: rgba(255, 253, 248, 0.72);
-      justify-content: flex-end;
-      align-items: flex-end;
-      padding: 22px 26px;
-    }
-    .hero-bg-wrap .slot-placeholder .ph-shape,
-    .hero-bg-wrap .slot-placeholder .ph-label { display: none; }
-    .hero-bg-wrap .slot-placeholder .ph-file {
-      background: rgba(255, 253, 248, 0.16);
-      color: #FFFDF8;
-      border: 1px solid rgba(255, 253, 248, 0.28);
-    }
-    .hero-bg-wrap .slot-placeholder .ph-ratio { color: rgba(255, 253, 248, 0.65); }
-    .hero-scrim {
+    .geo-coral {
       position: absolute;
-      inset: 0;
-      z-index: 2;
-      background: linear-gradient(105deg, rgba(38, 32, 24, 0.56) 0%, rgba(38, 32, 24, 0.2) 60%, rgba(38, 32, 24, 0.32) 100%);
-      pointer-events: none;
+      left: -6vw;
+      bottom: 8vh;
+      width: clamp(230px, 28vw, 410px);
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: var(--coral);
+      opacity: 0.90;
+      mix-blend-mode: multiply;
     }
-    .hero-content {
+    .geo-rect-upper {
+      position: absolute;
+      right: -3vw;
+      top: 12vh;
+      width: clamp(320px, 46vw, 680px);
+      height: clamp(210px, 28vw, 390px);
+      background: var(--mustard);
+      --base-rot: -24deg;
+      opacity: 0.88;
+      mix-blend-mode: multiply;
+    }
+    .geo-rect-lower {
+      position: absolute;
+      right: 12vw;
+      bottom: -8vh;
+      width: clamp(300px, 42vw, 620px);
+      height: clamp(190px, 24vw, 340px);
+      background: var(--amber);
+      --base-rot: -22deg;
+      opacity: 0.84;
+      mix-blend-mode: multiply;
+    }
+    .hero-left-rule {
+      position: absolute;
+      left: 0;
+      top: 44%;
+      width: clamp(90px, 16vw, 240px);
+      height: 7px;
+      background: var(--ink);
+    }
+    .hero-inner {
       position: relative;
-      z-index: 4;
-      padding: 130px 0 110px;
-      color: #FFFDF8;
-      display: grid;
-      grid-template-columns: 1.1fr 0.9fr;
-      gap: 32px;
-      align-items: center;
+      z-index: 2;
+      width: min(100% - 48px, var(--container));
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex: 1;
     }
-    .hero-kicker {
-      font-size: 0.78rem;
-      font-weight: 700;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: rgba(255, 253, 248, 0.88);
-      margin-bottom: 18px;
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
+    .hero-slogan {
+      font-size: clamp(14px, 1.55vw, 19px);
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+      max-width: 680px;
+      padding-top: 8px;
     }
-    .hero-kicker::before {
-      content: "";
-      width: 28px; height: 2px;
-      background: var(--ch1);
-      display: inline-block;
+    .hero-wordmark-wrap {
+      margin: auto 0 18px;
+      padding-top: 48px;
+      width: 100%;
     }
-    .hero-title {
-      font-family: var(--font-display);
-      font-size: clamp(2.8rem, 6.2vw, 5.2rem);
-      font-weight: 800;
-      line-height: 0.98;
-      letter-spacing: -0.02em;
-      margin: 0 0 22px;
-      text-shadow: 0 12px 32px rgba(24, 18, 12, 0.26);
-    }
-    .hero-title .outline {
+    .hero-wordmark-svg {
       display: block;
-      -webkit-text-stroke: 1.5px rgba(255, 253, 248, 0.88);
-      color: transparent;
-      font-weight: 600;
-      font-size: 0.74em;
-      line-height: 1.05;
+      width: 100%;
+      max-width: 1120px;
+      height: auto;
+      margin-bottom: clamp(6px, 0.9vw, 13px);
+      overflow: visible;
+    }
+    .hero-wordmark-svg.outline {
+      fill: none;
+      stroke: var(--ink);
+      stroke-width: 2.0;
+      stroke-linejoin: round;
+      stroke-linecap: round;
+    }
+    .hero-wordmark-svg.solid {
+      fill: var(--ink);
+      fill-rule: evenodd;
+      stroke: none;
+    }
+    .hero-bottom-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      padding-top: 22px;
     }
     .hero-sub {
-      font-size: 1.05rem;
-      max-width: 480px;
-      color: rgba(255, 253, 248, 0.92);
-      margin: 0 0 28px;
+      font-size: clamp(18px, 2.2vw, 28px);
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      line-height: 1.2;
+      color: var(--ink);
+      margin: 0;
+    }
+    .hero-credit {
+      font-size: clamp(13px, 1.15vw, 15px);
+      font-weight: 500;
+      color: var(--ink-soft);
+      margin-top: 4px;
+    }
+    .hero-cover-note {
+      font-size: 0.9rem;
+      color: var(--ink-soft);
+      max-width: 540px;
+      margin: 10px 0 0;
     }
     .hero-actions {
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 10px;
+      align-items: center;
     }
-    .btn {
+    .hero-cta {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 12px 22px;
-      border-radius: 999px;
-      font-size: 0.88rem;
+      font-size: 0.85rem;
       font-weight: 700;
+      letter-spacing: 0.04em;
+      padding: 12px 22px;
+      background: var(--ink);
+      color: #FFFDF8;
+      border-radius: 999px;
       transition: transform 0.2s ease, background 0.2s ease;
     }
-    .btn:hover { transform: translateY(-2px); }
-    .btn-primary {
-      background: var(--ch1);
-      color: #FFFDF8;
-      box-shadow: 0 10px 24px -10px rgba(201, 91, 58, 0.75);
+    .hero-cta:hover {
+      transform: translateY(-2px);
+      background: var(--coral);
     }
-    .btn-ghost-light {
-      border: 1.5px solid rgba(255, 253, 248, 0.65);
-      color: #FFFDF8;
-      background: rgba(255, 253, 248, 0.08);
-    }
-    .hero-meta-card {
-      justify-self: end;
-      background: rgba(243, 237, 226, 0.92);
-      color: var(--ink);
-      border-radius: var(--radius-lg);
-      padding: 24px 26px;
-      max-width: 310px;
-      box-shadow: var(--shadow-soft);
-      backdrop-filter: blur(8px);
-    }
-    .hero-meta-card .meta-label {
-      font-size: 0.7rem;
-      font-weight: 800;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--bridge);
-      margin-bottom: 8px;
-    }
-    .hero-meta-card h3 {
-      margin: 0 0 8px;
-      font-size: 1.1rem;
-      font-weight: 800;
-    }
-    .hero-meta-card p {
-      margin: 0;
-      font-size: 0.86rem;
-      color: var(--ink-soft);
-      line-height: 1.55;
-    }
-    .hero-meta-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 14px;
-    }
-    .hero-meta-pills span {
-      font-size: 0.72rem;
+    .hero-cta-ghost {
+      display: inline-flex;
+      align-items: center;
+      font-size: 0.85rem;
       font-weight: 700;
-      padding: 4px 10px;
+      padding: 11px 20px;
       border-radius: 999px;
-      background: var(--bg-band);
+      border: 1.5px solid var(--ink);
       color: var(--ink);
+      background: rgba(250, 247, 241, 0.55);
+      transition: transform 0.2s ease, background 0.2s ease;
     }
-
-    /* 경계를 넘나드는 시그니처 브릿지 그래픽 (Icons.jfif 문어 다리 모티브 오마주) */
-    .bridge-wrap {
-      position: absolute;
-      right: 4%;
-      bottom: -82px;
-      width: clamp(190px, 24vw, 340px);
-      z-index: 12;
-      pointer-events: none;
+    .hero-cta-ghost:hover {
+      transform: translateY(-2px);
+      background: rgba(250, 247, 241, 0.9);
     }
-    .bridge-wrap svg {
-      width: 100%;
-      height: auto;
-      display: block;
-      filter: drop-shadow(0 12px 24px rgba(47, 41, 34, 0.14));
-    }
+    .bridge-wrap { display: none; }
 
     /* ================= SECTION BASE ================= */
     .section {
@@ -498,7 +510,7 @@
       padding: 96px 0;
     }
     .section.band {
-      background: rgba(234, 226, 211, 0.62);
+      background: rgba(234, 226, 211, 0.28);
       border-top: 1px solid var(--line);
       border-bottom: 1px solid var(--line);
     }
@@ -793,7 +805,7 @@
       position: relative;
     }
     .room-section:nth-of-type(even) {
-      background: rgba(234, 226, 211, 0.45);
+      background: rgba(234, 226, 211, 0.24);
     }
 
     /* 방 간지 (PDF 인디자인 스프레드 무드: 색면 + 화이트 매트 공간 사진 + 대표 원단) */
@@ -807,6 +819,10 @@
     .room-opener-left {
       position: relative;
     }
+    .room-photo-frame {
+      position: relative;
+      isolation: isolate;
+    }
     .room-color-block {
       position: absolute;
       width: 68%;
@@ -817,6 +833,7 @@
       opacity: 0.85;
       border-radius: 12px;
       z-index: 0;
+      pointer-events: none;
     }
     .room-photo-mat {
       position: relative;
@@ -852,6 +869,8 @@
       border: 3px solid var(--bg-white);
     }
     .room-opener-meta {
+      position: relative;
+      z-index: 2;
       margin-top: 34px;
       padding-left: 6px;
     }
@@ -1189,7 +1208,7 @@
     .outro {
       padding: 96px 0 60px;
       text-align: center;
-      background: rgba(234, 226, 211, 0.72);
+      background: rgba(234, 226, 211, 0.28);
       border-top: 1px solid var(--line);
     }
     .outro-divider {
@@ -1400,15 +1419,17 @@
 
     /* ================= RESPONSIVE ================= */
     @media (max-width: 980px) {
-      .hero-content { grid-template-columns: 1fr; padding: 120px 0 96px; }
-      .hero-meta-card { justify-self: start; }
+      .hero { padding: 92px 0 56px; }
+      .hero-wordmark-wrap { padding-top: 32px; }
       .about-grid, .room-opener, .design-card, .design-card.is-solo { grid-template-columns: 1fr; }
       .resume-grid { grid-template-columns: 1fr 1fr; }
       .toc-grid { grid-template-columns: repeat(2, 1fr); }
-      .bridge-wrap { width: 170px; bottom: -54px; right: 2%; }
     }
     @media (max-width: 680px) {
-      .container { width: calc(100% - 32px); }
+      .container, .hero-inner { width: calc(100% - 32px); }
+      .hero { min-height: 88svh; padding: 86px 0 44px; }
+      .hero-left-rule { top: 40%; height: 5px; }
+      .hero-bottom-meta { align-items: flex-start; flex-direction: column; }
       .nav-links {
         display: none;
         position: absolute;
@@ -1464,53 +1485,86 @@
   </header>
 
   <main>
-    <!-- ================= 00. COVER / HERO ================= -->
+    <!-- ================= 00. COVER / HERO (PDF 표지 + 마우스 패럴랙스) ================= -->
     <section class="hero" id="home">
-      <div class="hero-bg-wrap" id="hero-bg-slot"></div>
-      <div class="hero-scrim"></div>
-
-      <div class="container hero-content">
-        <div>
-          <div class="hero-kicker">Keimyung University · Textile Pattern Portfolio</div>
-          <h1 class="hero-title">
-            <span class="outline">WAVES OF</span>
-            <span class="outline">GRAPHIC</span>
-            PATTERN<br />HOUSE
-          </h1>
-          <p class="hero-sub" id="hero-subtitle"></p>
-          <div class="hero-actions">
-            <a href="#rooms" class="btn btn-primary">4개의 방 둘러보기 →</a>
-            <a href="#about" class="btn btn-ghost-light">디자이너 소개</a>
-          </div>
-        </div>
-
-        <aside class="hero-meta-card">
-          <div class="meta-label">Portfolio Index</div>
-          <h3>네 개의 방, 열다섯 개의 패턴</h3>
-          <p>거실·주방·놀이방·휴식방의 공기를 닮은 그래픽 패턴 15작품과 배색·서브디자인 변주를 한곳에 모았습니다.</p>
-          <div class="hero-meta-pills">
-            <span>거실 4 · Main+2</span>
-            <span>주방 4 · Main+2</span>
-            <span>놀이방 4 · Main+2</span>
-            <span>휴식방 3 · Solo</span>
-          </div>
-        </aside>
+      <div class="hero-geo" aria-hidden="true">
+        <div class="geo-coral" data-px="22"></div>
+        <div class="geo-rect-upper" data-px="-34"></div>
+        <div class="geo-rect-lower" data-px="18"></div>
+        <div class="hero-left-rule" data-px="12"></div>
       </div>
 
-      <!-- 경계를 넘나드는 브릿지 그래픽 (SVG 기본 / 필요 시 images/bridge_01.png 로 교체 가능) -->
-      <div class="bridge-wrap" aria-hidden="true">
-        <svg viewBox="0 0 320 220" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M275 8C236 10 218 52 232 82C246 112 206 146 160 124C116 103 82 140 94 182C102 208 66 218 32 198C12 186 18 158 40 162"
-                stroke="#C95B3A" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M286 144C268 122 296 86 276 62C258 40 282 16 306 24"
-                stroke="#A8452A" stroke-width="14" stroke-linecap="round"/>
-          <circle cx="152" cy="126" r="5.5" fill="#F3EDE2"/>
-          <circle cx="176" cy="133" r="4" fill="#F3EDE2"/>
-          <circle cx="231" cy="70" r="5" fill="#F3EDE2"/>
-          <circle cx="101" cy="158" r="4.5" fill="#F3EDE2"/>
-          <circle cx="80" cy="197" r="4" fill="#F3EDE2"/>
-          <circle cx="277" cy="64" r="3.5" fill="#F3EDE2"/>
+      <div class="hero-inner">
+        <div class="hero-slogan">Waves of patterns crafted through observation, balance, and vitality.</div>
+
+        <div class="hero-wordmark-wrap" aria-label="WAVES OF GRAPHIC">
+          <svg class="hero-wordmark-svg outline" viewBox="-6 -8 1317 118" aria-hidden="true">
+          
+    <path transform="translate(0,0)" d="M0,0 L19,0 L31,66 L47,0 L65,0 L81,66 L93,0 L112,0 L91,100 L72,100 L56,36 L40,100 L21,100 Z"/>
+    <path transform="translate(127,0)" d="M31,0 L53,0 L84,100 L64,100 L57,76 L27,76 L20,100 L0,100 Z M32,60 L52,60 L42,24 Z"/>
+    <path transform="translate(226,0)" d="M0,0 L20,0 L40,72 L60,0 L80,0 L50,100 L30,100 Z"/>
+    <path transform="translate(321,0)" d="M0,0 L62,0 L62,17 L19,17 L19,41 L56,41 L56,57 L19,57 L19,83 L64,83 L64,100 L0,100 Z"/>
+    <path transform="translate(400,0)" d="M62,25 L45,28 C43,19 37,15 29,15 C21,15 16,19 16,25 C16,32 21,36 36,40 C54,45 66,52 66,70 C66,89 51,101 32,101 C13,101 1,90 0,72 L18,69 C19,80 24,85 33,85 C42,85 48,80 48,72 C48,64 43,60 28,56 C10,51 0,43 0,27 C0,10 13,-1 30,-1 C47,-1 59,9 62,25 Z"/>
+    <path transform="translate(521,0)" d="M41,-1 C66,-1 82,20 82,50 C82,80 66,101 41,101 C16,101 0,80 0,50 C0,20 16,-1 41,-1 Z M41,16 C27,16 19,30 19,50 C19,70 27,84 41,84 C55,84 63,70 63,50 C63,30 55,16 41,16 Z"/>
+    <path transform="translate(618,0)" d="M0,0 L60,0 L60,17 L19,17 L19,42 L54,42 L54,58 L19,58 L19,100 L0,100 Z"/>
+    <path transform="translate(731,0)" d="M42,-1 C62,-1 76,10 80,28 L61,32 C59,22 52,16 42,16 C27,16 19,30 19,50 C19,71 27,84 43,84 C55,84 63,77 64,63 L43,63 L43,47 L82,47 L82,100 L68,100 L66,87 C59,96 50,101 39,101 C15,101 0,81 0,50 C0,19 16,-1 42,-1 Z"/>
+    <path transform="translate(828,0)" d="M0,0 L42,0 C62,0 74,11 74,30 C74,45 66,55 53,58 L76,100 L54,100 L35,61 L19,61 L19,100 L0,100 Z M19,17 L19,45 L39,45 C49,45 55,39 55,31 C55,22 49,17 39,17 Z"/>
+    <path transform="translate(917,0)" d="M31,0 L53,0 L84,100 L64,100 L57,76 L27,76 L20,100 L0,100 Z M32,60 L52,60 L42,24 Z"/>
+    <path transform="translate(1016,0)" d="M0,0 L41,0 C61,0 73,12 73,31 C73,50 61,62 41,62 L19,62 L19,100 L0,100 Z M19,17 L19,46 L38,46 C48,46 54,40 54,31 C54,23 48,17 38,17 Z"/>
+    <path transform="translate(1101,0)" d="M0,0 L19,0 L19,41 L57,41 L57,0 L76,0 L76,100 L57,100 L57,58 L19,58 L19,100 L0,100 Z"/>
+    <path transform="translate(1192,0)" d="M0,0 L20,0 L20,100 L0,100 Z"/>
+    <path transform="translate(1227,0)" d="M42,-1 C61,-1 74,10 78,29 L59,33 C56,22 50,16 41,16 C27,16 19,30 19,50 C19,70 27,84 41,84 C51,84 57,78 60,67 L78,71 C74,90 61,101 41,101 C16,101 0,80 0,50 C0,20 16,-1 42,-1 Z"/>
+
         </svg>
+          <svg class="hero-wordmark-svg outline" viewBox="-6 -8 1317 118" aria-hidden="true">
+          
+    <path transform="translate(0,0)" d="M0,0 L19,0 L31,66 L47,0 L65,0 L81,66 L93,0 L112,0 L91,100 L72,100 L56,36 L40,100 L21,100 Z"/>
+    <path transform="translate(127,0)" d="M31,0 L53,0 L84,100 L64,100 L57,76 L27,76 L20,100 L0,100 Z M32,60 L52,60 L42,24 Z"/>
+    <path transform="translate(226,0)" d="M0,0 L20,0 L40,72 L60,0 L80,0 L50,100 L30,100 Z"/>
+    <path transform="translate(321,0)" d="M0,0 L62,0 L62,17 L19,17 L19,41 L56,41 L56,57 L19,57 L19,83 L64,83 L64,100 L0,100 Z"/>
+    <path transform="translate(400,0)" d="M62,25 L45,28 C43,19 37,15 29,15 C21,15 16,19 16,25 C16,32 21,36 36,40 C54,45 66,52 66,70 C66,89 51,101 32,101 C13,101 1,90 0,72 L18,69 C19,80 24,85 33,85 C42,85 48,80 48,72 C48,64 43,60 28,56 C10,51 0,43 0,27 C0,10 13,-1 30,-1 C47,-1 59,9 62,25 Z"/>
+    <path transform="translate(521,0)" d="M41,-1 C66,-1 82,20 82,50 C82,80 66,101 41,101 C16,101 0,80 0,50 C0,20 16,-1 41,-1 Z M41,16 C27,16 19,30 19,50 C19,70 27,84 41,84 C55,84 63,70 63,50 C63,30 55,16 41,16 Z"/>
+    <path transform="translate(618,0)" d="M0,0 L60,0 L60,17 L19,17 L19,42 L54,42 L54,58 L19,58 L19,100 L0,100 Z"/>
+    <path transform="translate(731,0)" d="M42,-1 C62,-1 76,10 80,28 L61,32 C59,22 52,16 42,16 C27,16 19,30 19,50 C19,71 27,84 43,84 C55,84 63,77 64,63 L43,63 L43,47 L82,47 L82,100 L68,100 L66,87 C59,96 50,101 39,101 C15,101 0,81 0,50 C0,19 16,-1 42,-1 Z"/>
+    <path transform="translate(828,0)" d="M0,0 L42,0 C62,0 74,11 74,30 C74,45 66,55 53,58 L76,100 L54,100 L35,61 L19,61 L19,100 L0,100 Z M19,17 L19,45 L39,45 C49,45 55,39 55,31 C55,22 49,17 39,17 Z"/>
+    <path transform="translate(917,0)" d="M31,0 L53,0 L84,100 L64,100 L57,76 L27,76 L20,100 L0,100 Z M32,60 L52,60 L42,24 Z"/>
+    <path transform="translate(1016,0)" d="M0,0 L41,0 C61,0 73,12 73,31 C73,50 61,62 41,62 L19,62 L19,100 L0,100 Z M19,17 L19,46 L38,46 C48,46 54,40 54,31 C54,23 48,17 38,17 Z"/>
+    <path transform="translate(1101,0)" d="M0,0 L19,0 L19,41 L57,41 L57,0 L76,0 L76,100 L57,100 L57,58 L19,58 L19,100 L0,100 Z"/>
+    <path transform="translate(1192,0)" d="M0,0 L20,0 L20,100 L0,100 Z"/>
+    <path transform="translate(1227,0)" d="M42,-1 C61,-1 74,10 78,29 L59,33 C56,22 50,16 41,16 C27,16 19,30 19,50 C19,70 27,84 41,84 C51,84 57,78 60,67 L78,71 C74,90 61,101 41,101 C16,101 0,80 0,50 C0,20 16,-1 42,-1 Z"/>
+
+        </svg>
+          <svg class="hero-wordmark-svg solid" viewBox="-6 -8 1317 118" role="img" aria-label="WAVES OF GRAPHIC">
+          
+    <path transform="translate(0,0)" d="M0,0 L19,0 L31,66 L47,0 L65,0 L81,66 L93,0 L112,0 L91,100 L72,100 L56,36 L40,100 L21,100 Z"/>
+    <path transform="translate(127,0)" d="M31,0 L53,0 L84,100 L64,100 L57,76 L27,76 L20,100 L0,100 Z M32,60 L52,60 L42,24 Z"/>
+    <path transform="translate(226,0)" d="M0,0 L20,0 L40,72 L60,0 L80,0 L50,100 L30,100 Z"/>
+    <path transform="translate(321,0)" d="M0,0 L62,0 L62,17 L19,17 L19,41 L56,41 L56,57 L19,57 L19,83 L64,83 L64,100 L0,100 Z"/>
+    <path transform="translate(400,0)" d="M62,25 L45,28 C43,19 37,15 29,15 C21,15 16,19 16,25 C16,32 21,36 36,40 C54,45 66,52 66,70 C66,89 51,101 32,101 C13,101 1,90 0,72 L18,69 C19,80 24,85 33,85 C42,85 48,80 48,72 C48,64 43,60 28,56 C10,51 0,43 0,27 C0,10 13,-1 30,-1 C47,-1 59,9 62,25 Z"/>
+    <path transform="translate(521,0)" d="M41,-1 C66,-1 82,20 82,50 C82,80 66,101 41,101 C16,101 0,80 0,50 C0,20 16,-1 41,-1 Z M41,16 C27,16 19,30 19,50 C19,70 27,84 41,84 C55,84 63,70 63,50 C63,30 55,16 41,16 Z"/>
+    <path transform="translate(618,0)" d="M0,0 L60,0 L60,17 L19,17 L19,42 L54,42 L54,58 L19,58 L19,100 L0,100 Z"/>
+    <path transform="translate(731,0)" d="M42,-1 C62,-1 76,10 80,28 L61,32 C59,22 52,16 42,16 C27,16 19,30 19,50 C19,71 27,84 43,84 C55,84 63,77 64,63 L43,63 L43,47 L82,47 L82,100 L68,100 L66,87 C59,96 50,101 39,101 C15,101 0,81 0,50 C0,19 16,-1 42,-1 Z"/>
+    <path transform="translate(828,0)" d="M0,0 L42,0 C62,0 74,11 74,30 C74,45 66,55 53,58 L76,100 L54,100 L35,61 L19,61 L19,100 L0,100 Z M19,17 L19,45 L39,45 C49,45 55,39 55,31 C55,22 49,17 39,17 Z"/>
+    <path transform="translate(917,0)" d="M31,0 L53,0 L84,100 L64,100 L57,76 L27,76 L20,100 L0,100 Z M32,60 L52,60 L42,24 Z"/>
+    <path transform="translate(1016,0)" d="M0,0 L41,0 C61,0 73,12 73,31 C73,50 61,62 41,62 L19,62 L19,100 L0,100 Z M19,17 L19,46 L38,46 C48,46 54,40 54,31 C54,23 48,17 38,17 Z"/>
+    <path transform="translate(1101,0)" d="M0,0 L19,0 L19,41 L57,41 L57,0 L76,0 L76,100 L57,100 L57,58 L19,58 L19,100 L0,100 Z"/>
+    <path transform="translate(1192,0)" d="M0,0 L20,0 L20,100 L0,100 Z"/>
+    <path transform="translate(1227,0)" d="M42,-1 C61,-1 74,10 78,29 L59,33 C56,22 50,16 41,16 C27,16 19,30 19,50 C19,70 27,84 41,84 C51,84 57,78 60,67 L78,71 C74,90 61,101 41,101 C16,101 0,80 0,50 C0,20 16,-1 42,-1 Z"/>
+
+        </svg>
+        </div>
+
+        <div class="hero-bottom-meta">
+          <div>
+            <div class="hero-sub">Surface Pattern Design Collection</div>
+            <div class="hero-credit">Keimyung University Park Chae Hun</div>
+            <p class="hero-cover-note" id="hero-subtitle"></p>
+          </div>
+          <div class="hero-actions">
+            <a href="#rooms" class="hero-cta">4개의 방 둘러보기 →</a>
+            <a href="#about" class="hero-cta-ghost">디자이너 소개</a>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -2010,13 +2064,17 @@
     function renderPortfolio() {
       const D = PORTFOLIO_DATA;
 
-      // Hero
-      document.getElementById('hero-subtitle').textContent = D.cover.subtitle;
-      document.getElementById('hero-bg-slot').innerHTML = createSlot({
-        src: D.cover.image,
-        label: '표지 배경 이미지',
-        ratio: D.cover.ratioLabel
-      });
+      // Hero (표지 구조 변경 시에도 렌더링 중단 방지를 위한 null 체크)
+      const heroSubtitleEl = document.getElementById('hero-subtitle');
+      if (heroSubtitleEl) heroSubtitleEl.textContent = D.cover.subtitle;
+      const heroBgSlotEl = document.getElementById('hero-bg-slot');
+      if (heroBgSlotEl) {
+        heroBgSlotEl.innerHTML = createSlot({
+          src: D.cover.image,
+          label: '표지 배경 이미지',
+          ratio: D.cover.ratioLabel
+        });
+      }
 
       // Profile
       document.getElementById('profile-photo-slot').innerHTML = createSlot({
@@ -2084,16 +2142,18 @@
               <!-- 방 간지 (Room Opener) -->
               <div class="room-opener">
                 <div class="room-opener-left">
-                  <div class="room-color-block"></div>
-                  <div class="room-photo-mat">
-                    <div class="room-badge-num">${r.num}</div>
-                    ${createSlot({
-                      src: r.openerPhoto,
-                      label: `${r.nameKo} 공간 인테리어 사진`,
-                      ratio: '권장 16:10 가로형',
-                      accent: r.accent,
-                      bg: r.soft
-                    })}
+                  <div class="room-photo-frame">
+                    <div class="room-color-block"></div>
+                    <div class="room-photo-mat">
+                      <div class="room-badge-num">${r.num}</div>
+                      ${createSlot({
+                        src: r.openerPhoto,
+                        label: `${r.nameKo} 공간 인테리어 사진`,
+                        ratio: '권장 16:10 가로형',
+                        accent: r.accent,
+                        bg: r.soft
+                      })}
+                    </div>
                   </div>
                   <div class="room-opener-meta">
                     <div class="room-title-row">
@@ -2447,6 +2507,67 @@
       clearTimeout(toastTimer);
       toastTimer = setTimeout(() => t.classList.remove('show'), 2600);
     }
+
+
+    /* ================= 표지 도형 마우스 패럴랙스 (rAF 보간) ================= */
+    (function initHeroParallax() {
+      const hero = document.querySelector('.hero');
+      if (!hero) return;
+      const layers = Array.from(hero.querySelectorAll('.hero-geo [data-px]'));
+      if (!layers.length) return;
+
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+      if (reduced || !canHover) return;
+
+      let targetX = 0, targetY = 0;
+      let currentX = 0, currentY = 0;
+      let rafId = null;
+
+      function animate() {
+        currentX += (targetX - currentX) * 0.08;
+        currentY += (targetY - currentY) * 0.08;
+
+        layers.forEach((el) => {
+          const depth = parseFloat(el.dataset.px || '0');
+          const tx = (currentX * depth).toFixed(2);
+          const ty = (currentY * depth).toFixed(2);
+          const tilt = (currentX * depth * 0.04).toFixed(2);
+          el.style.setProperty('--tx', `${tx}px`);
+          el.style.setProperty('--ty', `${ty}px`);
+          el.style.setProperty('--ptilt', `${tilt}deg`);
+        });
+
+        if (Math.abs(targetX - currentX) > 0.002 || Math.abs(targetY - currentY) > 0.002) {
+          rafId = requestAnimationFrame(animate);
+        } else {
+          rafId = null;
+        }
+      }
+
+      function startLoop() {
+        if (!rafId) rafId = requestAnimationFrame(animate);
+      }
+
+      hero.addEventListener('pointermove', (e) => {
+        const rect = hero.getBoundingClientRect();
+        targetX = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
+        targetY = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
+        startLoop();
+      }, { passive: true });
+
+      hero.addEventListener('pointerleave', () => {
+        targetX = 0;
+        targetY = 0;
+        startLoop();
+      }, { passive: true });
+
+      window.addEventListener('blur', () => {
+        targetX = 0;
+        targetY = 0;
+        startLoop();
+      });
+    })();
 
     renderPortfolio();
   </script>
