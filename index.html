@@ -73,7 +73,7 @@
       z-index: 1;
     }
 
-    /* 전체 배경 트래버틴·수제지 질감 레이어 (images/bg_texture.jpg 0.50 multiply) */
+    /* 전체 배경 트래버틴·수제지 질감 레이어 (images/bg_texture.jpg 강화 multiply) */
     .global-texture {
       position: fixed;
       inset: 0;
@@ -92,7 +92,8 @@
       position: absolute;
       inset: 0;
       background: url('images/bg_texture.jpg') center/cover no-repeat;
-      opacity: 0.50;
+      filter: grayscale(0.30) brightness(0.84) contrast(1.50);
+      opacity: 0.85;
       mix-blend-mode: multiply;
     }
 
@@ -424,7 +425,7 @@
     .hero-wordmark-svg {
       display: block;
       width: 100%;
-      max-width: 1120px;
+      max-width: 1000px;
       height: auto;
       margin-bottom: clamp(6px, 0.9vw, 13px);
       overflow: visible;
@@ -1504,58 +1505,58 @@
         <div class="hero-slogan">Waves of patterns crafted through observation, balance, and vitality.</div>
 
         <div class="hero-wordmark-wrap" aria-label="WAVES OF GRAPHIC">
-          <svg class="hero-wordmark-svg outline" viewBox="-6 -8 1317 118" aria-hidden="true">
+          <svg class="hero-wordmark-svg outline" viewBox="-6 -8 1147 118" aria-hidden="true">
           
     <path transform="translate(0,0)" d="M0,0 L19,0 L31,66 L47,0 L65,0 L81,66 L93,0 L112,0 L91,100 L72,100 L56,36 L40,100 L21,100 Z"/>
-    <path transform="translate(127,0)" d="M31,0 L53,0 L84,100 L64,100 L57,76 L27,76 L20,100 L0,100 Z M32,60 L52,60 L42,24 Z"/>
-    <path transform="translate(226,0)" d="M0,0 L20,0 L40,72 L60,0 L80,0 L50,100 L30,100 Z"/>
-    <path transform="translate(321,0)" d="M0,0 L62,0 L62,17 L19,17 L19,41 L56,41 L56,57 L19,57 L19,83 L64,83 L64,100 L0,100 Z"/>
-    <path transform="translate(400,0)" d="M62,25 L45,28 C43,19 37,15 29,15 C21,15 16,19 16,25 C16,32 21,36 36,40 C54,45 66,52 66,70 C66,89 51,101 32,101 C13,101 1,90 0,72 L18,69 C19,80 24,85 33,85 C42,85 48,80 48,72 C48,64 43,60 28,56 C10,51 0,43 0,27 C0,10 13,-1 30,-1 C47,-1 59,9 62,25 Z"/>
-    <path transform="translate(521,0)" d="M41,-1 C66,-1 82,20 82,50 C82,80 66,101 41,101 C16,101 0,80 0,50 C0,20 16,-1 41,-1 Z M41,16 C27,16 19,30 19,50 C19,70 27,84 41,84 C55,84 63,70 63,50 C63,30 55,16 41,16 Z"/>
-    <path transform="translate(618,0)" d="M0,0 L60,0 L60,17 L19,17 L19,42 L54,42 L54,58 L19,58 L19,100 L0,100 Z"/>
-    <path transform="translate(731,0)" d="M42,-1 C62,-1 76,10 80,28 L61,32 C59,22 52,16 42,16 C27,16 19,30 19,50 C19,71 27,84 43,84 C55,84 63,77 64,63 L43,63 L43,47 L82,47 L82,100 L68,100 L66,87 C59,96 50,101 39,101 C15,101 0,81 0,50 C0,19 16,-1 42,-1 Z"/>
-    <path transform="translate(828,0)" d="M0,0 L42,0 C62,0 74,11 74,30 C74,45 66,55 53,58 L76,100 L54,100 L35,61 L19,61 L19,100 L0,100 Z M19,17 L19,45 L39,45 C49,45 55,39 55,31 C55,22 49,17 39,17 Z"/>
-    <path transform="translate(917,0)" d="M31,0 L53,0 L84,100 L64,100 L57,76 L27,76 L20,100 L0,100 Z M32,60 L52,60 L42,24 Z"/>
-    <path transform="translate(1016,0)" d="M0,0 L41,0 C61,0 73,12 73,31 C73,50 61,62 41,62 L19,62 L19,100 L0,100 Z M19,17 L19,46 L38,46 C48,46 54,40 54,31 C54,23 48,17 38,17 Z"/>
-    <path transform="translate(1101,0)" d="M0,0 L19,0 L19,41 L57,41 L57,0 L76,0 L76,100 L57,100 L57,58 L19,58 L19,100 L0,100 Z"/>
-    <path transform="translate(1192,0)" d="M0,0 L20,0 L20,100 L0,100 Z"/>
-    <path transform="translate(1227,0)" d="M42,-1 C61,-1 74,10 78,29 L59,33 C56,22 50,16 41,16 C27,16 19,30 19,50 C19,70 27,84 41,84 C51,84 57,78 60,67 L78,71 C74,90 61,101 41,101 C16,101 0,80 0,50 C0,20 16,-1 42,-1 Z"/>
+    <path transform="translate(99,0)" d="M31,0 L53,0 L84,100 L64,100 L57,76 L27,76 L20,100 L0,100 Z M32,60 L52,60 L42,24 Z"/>
+    <path transform="translate(163,0)" d="M0,0 L20,0 L40,72 L60,0 L80,0 L50,100 L30,100 Z"/>
+    <path transform="translate(251,0)" d="M0,0 L62,0 L62,17 L19,17 L19,41 L56,41 L56,57 L19,57 L19,83 L64,83 L64,100 L0,100 Z"/>
+    <path transform="translate(321,0)" d="M62,25 L45,28 C43,19 37,15 29,15 C21,15 16,19 16,25 C16,32 21,36 36,40 C54,45 66,52 66,70 C66,89 51,101 32,101 C13,101 1,90 0,72 L18,69 C19,80 24,85 33,85 C42,85 48,80 48,72 C48,64 43,60 28,56 C10,51 0,43 0,27 C0,10 13,-1 30,-1 C47,-1 59,9 62,25 Z"/>
+    <path transform="translate(422,0)" d="M41,-1 C66,-1 82,20 82,50 C82,80 66,101 41,101 C16,101 0,80 0,50 C0,20 16,-1 41,-1 Z M41,16 C27,16 19,30 19,50 C19,70 27,84 41,84 C55,84 63,70 63,50 C63,30 55,16 41,16 Z"/>
+    <path transform="translate(512,0)" d="M0,0 L60,0 L60,17 L19,17 L19,42 L54,42 L54,58 L19,58 L19,100 L0,100 Z"/>
+    <path transform="translate(597,0)" d="M42,-1 C62,-1 76,10 80,28 L61,32 C59,22 52,16 42,16 C27,16 19,30 19,50 C19,71 27,84 43,84 C55,84 63,77 64,63 L43,63 L43,47 L82,47 L82,100 L68,100 L66,87 C59,96 50,101 39,101 C15,101 0,81 0,50 C0,19 16,-1 42,-1 Z"/>
+    <path transform="translate(687,0)" d="M0,0 L42,0 C62,0 74,11 74,30 C74,45 66,55 53,58 L76,100 L54,100 L35,61 L19,61 L19,100 L0,100 Z M19,17 L19,45 L39,45 C49,45 55,39 55,31 C55,22 49,17 39,17 Z"/>
+    <path transform="translate(771,0)" d="M31,0 L53,0 L84,100 L64,100 L57,76 L27,76 L20,100 L0,100 Z M32,60 L52,60 L42,24 Z"/>
+    <path transform="translate(863,0)" d="M0,0 L41,0 C61,0 73,12 73,31 C73,50 61,62 41,62 L19,62 L19,100 L0,100 Z M19,17 L19,46 L38,46 C48,46 54,40 54,31 C54,23 48,17 38,17 Z"/>
+    <path transform="translate(944,0)" d="M0,0 L19,0 L19,41 L57,41 L57,0 L76,0 L76,100 L57,100 L57,58 L19,58 L19,100 L0,100 Z"/>
+    <path transform="translate(1029,0)" d="M0,0 L20,0 L20,100 L0,100 Z"/>
+    <path transform="translate(1057,0)" d="M42,-1 C61,-1 74,10 78,29 L59,33 C56,22 50,16 41,16 C27,16 19,30 19,50 C19,70 27,84 41,84 C51,84 57,78 60,67 L78,71 C74,90 61,101 41,101 C16,101 0,80 0,50 C0,20 16,-1 42,-1 Z"/>
 
         </svg>
-          <svg class="hero-wordmark-svg outline" viewBox="-6 -8 1317 118" aria-hidden="true">
+          <svg class="hero-wordmark-svg outline" viewBox="-6 -8 1147 118" aria-hidden="true">
           
     <path transform="translate(0,0)" d="M0,0 L19,0 L31,66 L47,0 L65,0 L81,66 L93,0 L112,0 L91,100 L72,100 L56,36 L40,100 L21,100 Z"/>
-    <path transform="translate(127,0)" d="M31,0 L53,0 L84,100 L64,100 L57,76 L27,76 L20,100 L0,100 Z M32,60 L52,60 L42,24 Z"/>
-    <path transform="translate(226,0)" d="M0,0 L20,0 L40,72 L60,0 L80,0 L50,100 L30,100 Z"/>
-    <path transform="translate(321,0)" d="M0,0 L62,0 L62,17 L19,17 L19,41 L56,41 L56,57 L19,57 L19,83 L64,83 L64,100 L0,100 Z"/>
-    <path transform="translate(400,0)" d="M62,25 L45,28 C43,19 37,15 29,15 C21,15 16,19 16,25 C16,32 21,36 36,40 C54,45 66,52 66,70 C66,89 51,101 32,101 C13,101 1,90 0,72 L18,69 C19,80 24,85 33,85 C42,85 48,80 48,72 C48,64 43,60 28,56 C10,51 0,43 0,27 C0,10 13,-1 30,-1 C47,-1 59,9 62,25 Z"/>
-    <path transform="translate(521,0)" d="M41,-1 C66,-1 82,20 82,50 C82,80 66,101 41,101 C16,101 0,80 0,50 C0,20 16,-1 41,-1 Z M41,16 C27,16 19,30 19,50 C19,70 27,84 41,84 C55,84 63,70 63,50 C63,30 55,16 41,16 Z"/>
-    <path transform="translate(618,0)" d="M0,0 L60,0 L60,17 L19,17 L19,42 L54,42 L54,58 L19,58 L19,100 L0,100 Z"/>
-    <path transform="translate(731,0)" d="M42,-1 C62,-1 76,10 80,28 L61,32 C59,22 52,16 42,16 C27,16 19,30 19,50 C19,71 27,84 43,84 C55,84 63,77 64,63 L43,63 L43,47 L82,47 L82,100 L68,100 L66,87 C59,96 50,101 39,101 C15,101 0,81 0,50 C0,19 16,-1 42,-1 Z"/>
-    <path transform="translate(828,0)" d="M0,0 L42,0 C62,0 74,11 74,30 C74,45 66,55 53,58 L76,100 L54,100 L35,61 L19,61 L19,100 L0,100 Z M19,17 L19,45 L39,45 C49,45 55,39 55,31 C55,22 49,17 39,17 Z"/>
-    <path transform="translate(917,0)" d="M31,0 L53,0 L84,100 L64,100 L57,76 L27,76 L20,100 L0,100 Z M32,60 L52,60 L42,24 Z"/>
-    <path transform="translate(1016,0)" d="M0,0 L41,0 C61,0 73,12 73,31 C73,50 61,62 41,62 L19,62 L19,100 L0,100 Z M19,17 L19,46 L38,46 C48,46 54,40 54,31 C54,23 48,17 38,17 Z"/>
-    <path transform="translate(1101,0)" d="M0,0 L19,0 L19,41 L57,41 L57,0 L76,0 L76,100 L57,100 L57,58 L19,58 L19,100 L0,100 Z"/>
-    <path transform="translate(1192,0)" d="M0,0 L20,0 L20,100 L0,100 Z"/>
-    <path transform="translate(1227,0)" d="M42,-1 C61,-1 74,10 78,29 L59,33 C56,22 50,16 41,16 C27,16 19,30 19,50 C19,70 27,84 41,84 C51,84 57,78 60,67 L78,71 C74,90 61,101 41,101 C16,101 0,80 0,50 C0,20 16,-1 42,-1 Z"/>
+    <path transform="translate(99,0)" d="M31,0 L53,0 L84,100 L64,100 L57,76 L27,76 L20,100 L0,100 Z M32,60 L52,60 L42,24 Z"/>
+    <path transform="translate(163,0)" d="M0,0 L20,0 L40,72 L60,0 L80,0 L50,100 L30,100 Z"/>
+    <path transform="translate(251,0)" d="M0,0 L62,0 L62,17 L19,17 L19,41 L56,41 L56,57 L19,57 L19,83 L64,83 L64,100 L0,100 Z"/>
+    <path transform="translate(321,0)" d="M62,25 L45,28 C43,19 37,15 29,15 C21,15 16,19 16,25 C16,32 21,36 36,40 C54,45 66,52 66,70 C66,89 51,101 32,101 C13,101 1,90 0,72 L18,69 C19,80 24,85 33,85 C42,85 48,80 48,72 C48,64 43,60 28,56 C10,51 0,43 0,27 C0,10 13,-1 30,-1 C47,-1 59,9 62,25 Z"/>
+    <path transform="translate(422,0)" d="M41,-1 C66,-1 82,20 82,50 C82,80 66,101 41,101 C16,101 0,80 0,50 C0,20 16,-1 41,-1 Z M41,16 C27,16 19,30 19,50 C19,70 27,84 41,84 C55,84 63,70 63,50 C63,30 55,16 41,16 Z"/>
+    <path transform="translate(512,0)" d="M0,0 L60,0 L60,17 L19,17 L19,42 L54,42 L54,58 L19,58 L19,100 L0,100 Z"/>
+    <path transform="translate(597,0)" d="M42,-1 C62,-1 76,10 80,28 L61,32 C59,22 52,16 42,16 C27,16 19,30 19,50 C19,71 27,84 43,84 C55,84 63,77 64,63 L43,63 L43,47 L82,47 L82,100 L68,100 L66,87 C59,96 50,101 39,101 C15,101 0,81 0,50 C0,19 16,-1 42,-1 Z"/>
+    <path transform="translate(687,0)" d="M0,0 L42,0 C62,0 74,11 74,30 C74,45 66,55 53,58 L76,100 L54,100 L35,61 L19,61 L19,100 L0,100 Z M19,17 L19,45 L39,45 C49,45 55,39 55,31 C55,22 49,17 39,17 Z"/>
+    <path transform="translate(771,0)" d="M31,0 L53,0 L84,100 L64,100 L57,76 L27,76 L20,100 L0,100 Z M32,60 L52,60 L42,24 Z"/>
+    <path transform="translate(863,0)" d="M0,0 L41,0 C61,0 73,12 73,31 C73,50 61,62 41,62 L19,62 L19,100 L0,100 Z M19,17 L19,46 L38,46 C48,46 54,40 54,31 C54,23 48,17 38,17 Z"/>
+    <path transform="translate(944,0)" d="M0,0 L19,0 L19,41 L57,41 L57,0 L76,0 L76,100 L57,100 L57,58 L19,58 L19,100 L0,100 Z"/>
+    <path transform="translate(1029,0)" d="M0,0 L20,0 L20,100 L0,100 Z"/>
+    <path transform="translate(1057,0)" d="M42,-1 C61,-1 74,10 78,29 L59,33 C56,22 50,16 41,16 C27,16 19,30 19,50 C19,70 27,84 41,84 C51,84 57,78 60,67 L78,71 C74,90 61,101 41,101 C16,101 0,80 0,50 C0,20 16,-1 42,-1 Z"/>
 
         </svg>
-          <svg class="hero-wordmark-svg solid" viewBox="-6 -8 1317 118" role="img" aria-label="WAVES OF GRAPHIC">
+          <svg class="hero-wordmark-svg solid" viewBox="-6 -8 1147 118" role="img" aria-label="WAVES OF GRAPHIC">
           
     <path transform="translate(0,0)" d="M0,0 L19,0 L31,66 L47,0 L65,0 L81,66 L93,0 L112,0 L91,100 L72,100 L56,36 L40,100 L21,100 Z"/>
-    <path transform="translate(127,0)" d="M31,0 L53,0 L84,100 L64,100 L57,76 L27,76 L20,100 L0,100 Z M32,60 L52,60 L42,24 Z"/>
-    <path transform="translate(226,0)" d="M0,0 L20,0 L40,72 L60,0 L80,0 L50,100 L30,100 Z"/>
-    <path transform="translate(321,0)" d="M0,0 L62,0 L62,17 L19,17 L19,41 L56,41 L56,57 L19,57 L19,83 L64,83 L64,100 L0,100 Z"/>
-    <path transform="translate(400,0)" d="M62,25 L45,28 C43,19 37,15 29,15 C21,15 16,19 16,25 C16,32 21,36 36,40 C54,45 66,52 66,70 C66,89 51,101 32,101 C13,101 1,90 0,72 L18,69 C19,80 24,85 33,85 C42,85 48,80 48,72 C48,64 43,60 28,56 C10,51 0,43 0,27 C0,10 13,-1 30,-1 C47,-1 59,9 62,25 Z"/>
-    <path transform="translate(521,0)" d="M41,-1 C66,-1 82,20 82,50 C82,80 66,101 41,101 C16,101 0,80 0,50 C0,20 16,-1 41,-1 Z M41,16 C27,16 19,30 19,50 C19,70 27,84 41,84 C55,84 63,70 63,50 C63,30 55,16 41,16 Z"/>
-    <path transform="translate(618,0)" d="M0,0 L60,0 L60,17 L19,17 L19,42 L54,42 L54,58 L19,58 L19,100 L0,100 Z"/>
-    <path transform="translate(731,0)" d="M42,-1 C62,-1 76,10 80,28 L61,32 C59,22 52,16 42,16 C27,16 19,30 19,50 C19,71 27,84 43,84 C55,84 63,77 64,63 L43,63 L43,47 L82,47 L82,100 L68,100 L66,87 C59,96 50,101 39,101 C15,101 0,81 0,50 C0,19 16,-1 42,-1 Z"/>
-    <path transform="translate(828,0)" d="M0,0 L42,0 C62,0 74,11 74,30 C74,45 66,55 53,58 L76,100 L54,100 L35,61 L19,61 L19,100 L0,100 Z M19,17 L19,45 L39,45 C49,45 55,39 55,31 C55,22 49,17 39,17 Z"/>
-    <path transform="translate(917,0)" d="M31,0 L53,0 L84,100 L64,100 L57,76 L27,76 L20,100 L0,100 Z M32,60 L52,60 L42,24 Z"/>
-    <path transform="translate(1016,0)" d="M0,0 L41,0 C61,0 73,12 73,31 C73,50 61,62 41,62 L19,62 L19,100 L0,100 Z M19,17 L19,46 L38,46 C48,46 54,40 54,31 C54,23 48,17 38,17 Z"/>
-    <path transform="translate(1101,0)" d="M0,0 L19,0 L19,41 L57,41 L57,0 L76,0 L76,100 L57,100 L57,58 L19,58 L19,100 L0,100 Z"/>
-    <path transform="translate(1192,0)" d="M0,0 L20,0 L20,100 L0,100 Z"/>
-    <path transform="translate(1227,0)" d="M42,-1 C61,-1 74,10 78,29 L59,33 C56,22 50,16 41,16 C27,16 19,30 19,50 C19,70 27,84 41,84 C51,84 57,78 60,67 L78,71 C74,90 61,101 41,101 C16,101 0,80 0,50 C0,20 16,-1 42,-1 Z"/>
+    <path transform="translate(99,0)" d="M31,0 L53,0 L84,100 L64,100 L57,76 L27,76 L20,100 L0,100 Z M32,60 L52,60 L42,24 Z"/>
+    <path transform="translate(163,0)" d="M0,0 L20,0 L40,72 L60,0 L80,0 L50,100 L30,100 Z"/>
+    <path transform="translate(251,0)" d="M0,0 L62,0 L62,17 L19,17 L19,41 L56,41 L56,57 L19,57 L19,83 L64,83 L64,100 L0,100 Z"/>
+    <path transform="translate(321,0)" d="M62,25 L45,28 C43,19 37,15 29,15 C21,15 16,19 16,25 C16,32 21,36 36,40 C54,45 66,52 66,70 C66,89 51,101 32,101 C13,101 1,90 0,72 L18,69 C19,80 24,85 33,85 C42,85 48,80 48,72 C48,64 43,60 28,56 C10,51 0,43 0,27 C0,10 13,-1 30,-1 C47,-1 59,9 62,25 Z"/>
+    <path transform="translate(422,0)" d="M41,-1 C66,-1 82,20 82,50 C82,80 66,101 41,101 C16,101 0,80 0,50 C0,20 16,-1 41,-1 Z M41,16 C27,16 19,30 19,50 C19,70 27,84 41,84 C55,84 63,70 63,50 C63,30 55,16 41,16 Z"/>
+    <path transform="translate(512,0)" d="M0,0 L60,0 L60,17 L19,17 L19,42 L54,42 L54,58 L19,58 L19,100 L0,100 Z"/>
+    <path transform="translate(597,0)" d="M42,-1 C62,-1 76,10 80,28 L61,32 C59,22 52,16 42,16 C27,16 19,30 19,50 C19,71 27,84 43,84 C55,84 63,77 64,63 L43,63 L43,47 L82,47 L82,100 L68,100 L66,87 C59,96 50,101 39,101 C15,101 0,81 0,50 C0,19 16,-1 42,-1 Z"/>
+    <path transform="translate(687,0)" d="M0,0 L42,0 C62,0 74,11 74,30 C74,45 66,55 53,58 L76,100 L54,100 L35,61 L19,61 L19,100 L0,100 Z M19,17 L19,45 L39,45 C49,45 55,39 55,31 C55,22 49,17 39,17 Z"/>
+    <path transform="translate(771,0)" d="M31,0 L53,0 L84,100 L64,100 L57,76 L27,76 L20,100 L0,100 Z M32,60 L52,60 L42,24 Z"/>
+    <path transform="translate(863,0)" d="M0,0 L41,0 C61,0 73,12 73,31 C73,50 61,62 41,62 L19,62 L19,100 L0,100 Z M19,17 L19,46 L38,46 C48,46 54,40 54,31 C54,23 48,17 38,17 Z"/>
+    <path transform="translate(944,0)" d="M0,0 L19,0 L19,41 L57,41 L57,0 L76,0 L76,100 L57,100 L57,58 L19,58 L19,100 L0,100 Z"/>
+    <path transform="translate(1029,0)" d="M0,0 L20,0 L20,100 L0,100 Z"/>
+    <path transform="translate(1057,0)" d="M42,-1 C61,-1 74,10 78,29 L59,33 C56,22 50,16 41,16 C27,16 19,30 19,50 C19,70 27,84 41,84 C51,84 57,78 60,67 L78,71 C74,90 61,101 41,101 C16,101 0,80 0,50 C0,20 16,-1 42,-1 Z"/>
 
         </svg>
         </div>
@@ -2215,7 +2216,6 @@
       document.getElementById('outro-contact').innerHTML = `
         <button class="contact-pill" onclick="copyText('${D.profile.email}', '이메일이 복사되었습니다: ${D.profile.email}')">✉ ${D.profile.email}</button>
         <button class="contact-pill" onclick="copyText('${D.profile.tel}', '전화번호가 복사되었습니다')">☎ ${D.profile.tel}</button>
-        <span class="contact-pill" style="cursor:default;">⌂ ${D.profile.address}</span>
       `;
       document.getElementById('outro-legal').innerHTML = `
         ${D.outro.copyrightEn}<br />
