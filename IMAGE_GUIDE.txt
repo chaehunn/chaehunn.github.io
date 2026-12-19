@@ -9,44 +9,44 @@
 [2] 이미지 파일명 체크리스트 (총 68개 기본 슬롯 + 배경 텍스처 1개 선택)
 
   ■ 공통 / 표지 / 프로필 / 4열 목차 (6개 + 선택 1개)
-    - images/bg_texture.jpg         (v2 기본 포함됨 · opacity 0.50 multiply) 전체 배경 트래버틴·수제지 질감
-    - images/cover_bg.jpg           (선택) v2에서는 PDF SVG 표지 기본 적용
-    - images/profile_me.jpg         내 소개 프로필 / 작업실 무드컷 (권장 4:4.6 세로형)
+    - images/bg_texture.jpg         (기본 포함됨 · v4/v5 강화 multiply) 전체 배경 트래버틴·수제지 질감
+    - images/cover_bg.png           (선택) v2에서는 PDF SVG 표지 기본 적용
+    - images/profile_me.png         내 소개 프로필 / 작업실 무드컷 (권장 4:4.6 세로형)
     - images/toc_01_living.png      목차 원형 아이콘/패턴 크롭 — 01. 거실 (권장 1:1)
     - images/toc_02_kitchen.png     목차 원형 아이콘/패턴 크롭 — 02. 주방 (권장 1:1)
     - images/toc_03_play.png        목차 원형 아이콘/패턴 크롭 — 03. 놀이방 (권장 1:1)
     - images/toc_04_rest.png        목차 원형 아이콘/패턴 크롭 — 04. 휴식방 (권장 1:1)
 
   ■ 방 간지 (Room Opener — 공간 사진 4 + 대표 원단 4 = 8개)
-    - images/room_01_photo.jpg  /  images/room_01_fabric.jpg   (01. 거실 · Ancient Wave)
-    - images/room_02_photo.jpg  /  images/room_02_fabric.jpg   (02. 주방 · Graphic Bloom)
-    - images/room_03_photo.jpg  /  images/room_03_fabric.jpg   (03. 놀이방 · Playful Wave)
-    - images/room_04_photo.jpg  /  images/room_04_fabric.jpg   (04. 휴식방 · Pastel Pals)
+    - images/room_01_photo.png  /  images/room_01_fabric.png   (01. 거실 · Ancient Wave)
+    - images/room_02_photo.png  /  images/room_02_fabric.png   (02. 주방 · Graphic Bloom)
+    - images/room_03_photo.png  /  images/room_03_fabric.png   (03. 놀이방 · Playful Wave)
+    - images/room_04_photo.png  /  images/room_04_fabric.png   (04. 휴식방 · Pastel Pals)
 
   ■ Ch.01 거실 — 디자인 4개 (각 메인 1 + 추가 2 + 목업 1 = 16개)
-    - P01: p01_main.jpg / p01_sub1.jpg / p01_sub2.jpg / p01_mockup.jpg
-    - P02: p02_main.jpg / p02_sub1.jpg / p02_sub2.jpg / p02_mockup.jpg
-    - P03: p03_main.jpg / p03_sub1.jpg / p03_sub2.jpg / p03_mockup.jpg
-    - P04: p04_main.jpg / p04_sub1.jpg / p04_sub2.jpg / p04_mockup.jpg
+    - P01: p01_main.png / p01_sub1.png / p01_sub2.png / p01_mockup.png
+    - P02: p02_main.png / p02_sub1.png / p02_sub2.png / p02_mockup.png
+    - P03: p03_main.png / p03_sub1.png / p03_sub2.png / p03_mockup.png
+    - P04: p04_main.png / p04_sub1.png / p04_sub2.png / p04_mockup.png
 
   ■ Ch.02 주방 — 디자인 4개 (각 메인 1 + 추가 2 + 목업 1 = 16개)
-    - P05: p05_main.jpg / p05_sub1.jpg / p05_sub2.jpg / p05_mockup.jpg
-    - P06: p06_main.jpg / p06_sub1.jpg / p06_sub2.jpg / p06_mockup.jpg
-    - P07: p07_main.jpg / p07_sub1.jpg / p07_sub2.jpg / p07_mockup.jpg
-    - P08: p08_main.jpg / p08_sub1.jpg / p08_sub2.jpg / p08_mockup.jpg
+    - P05: p05_main.png / p05_sub1.png / p05_sub2.png / p05_mockup.png
+    - P06: p06_main.png / p06_sub1.png / p06_sub2.png / p06_mockup.png
+    - P07: p07_main.png / p07_sub1.png / p07_sub2.png / p07_mockup.png
+    - P08: p08_main.png / p08_sub1.png / p08_sub2.png / p08_mockup.png
 
   ■ Ch.03 놀이방 — 디자인 4개 (각 메인 1 + 추가 2 + 목업 1 = 16개)
-    - P09 (동물 친구들의 줄사다리 놀이): p09_main.jpg / p09_sub1.jpg / p09_sub2.jpg / p09_mockup.jpg
-    - P10 (토끼들의 폴짝 시간):         p10_main.jpg / p10_sub1.jpg / p10_sub2.jpg / p10_mockup.jpg
-    - P11 (터널 속 작은 모험):          p11_main.jpg / p11_sub1.jpg / p11_sub2.jpg / p11_mockup.jpg
-    - P12 (블록 위의 균형 놀이):        p12_main.jpg / p12_sub1.jpg / p12_sub2.jpg / p12_mockup.jpg
+    - P09 (동물 친구들의 줄사다리 놀이): p09_main.png / p09_sub1.png / p09_sub2.png / p09_mockup.png
+    - P10 (토끼들의 폴짝 시간):         p10_main.png / p10_sub1.png / p10_sub2.png / p10_mockup.png
+    - P11 (터널 속 작은 모험):          p11_main.png / p11_sub1.png / p11_sub2.png / p11_mockup.png
+    - P12 (블록 위의 균형 놀이):        p12_main.png / p12_sub1.png / p12_sub2.png / p12_mockup.png
 
   ■ Ch.04 휴식방 — 디자인 3개 (각 메인 1 단독 + 목업 1 = 6개)
-    - P13 (나뭇가지 위의 느긋한 하루):  p13_main.jpg / p13_mockup.jpg
-    - P14 (꿀을 찾아 바쁜 하루):        p14_main.jpg / p14_mockup.jpg
-    - P15 (두더지들의 작은 작업실):     p15_main.jpg / p15_mockup.jpg
+    - P13 (나뭇가지 위의 느긋한 하루):  p13_main.png / p13_mockup.png
+    - P14 (꿀을 찾아 바쁜 하루):        p14_main.png / p14_mockup.png
+    - P15 (두더지들의 작은 작업실):     p15_main.png / p15_mockup.png
 
-  * 확장자가 .png 라면 index.html 안의 PORTFOLIO_DATA 에서 .jpg -> .png 로만 바꿔주시면 됩니다.
+  * 확장자가 .png 라면 index.html 안의 PORTFOLIO_DATA 에서 .png -> .png 로만 바꿔주시면 됩니다.
   * 우측 하단 [이미지 슬롯 경로 보기] 버튼을 누르면 아무 칸이나 클릭해 로컬 PC 사진으로 임시 미리보기 테스트가 가능합니다.
 
 [3] 무료 도메인으로 배포하는 간단한 방법 (3가지)
