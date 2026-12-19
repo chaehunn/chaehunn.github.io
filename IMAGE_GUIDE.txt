@@ -46,8 +46,10 @@
     - P14 (꿀을 찾아 바쁜 하루):        p14_main.png / p14_mockup.png
     - P15 (두더지들의 작은 작업실):     p15_main.png / p15_mockup.png
 
-  * 확장자가 .png 라면 index.html 안의 PORTFOLIO_DATA 에서 .png -> .png 로만 바꿔주시면 됩니다.
+  * 확장자가 .jpg/.webp 라면 index.html 안의 PORTFOLIO_DATA 에서 .png -> 해당 확장자로만 바꿔주시면 됩니다.
   * 우측 하단 [이미지 슬롯 경로 보기] 버튼을 누르면 아무 칸이나 클릭해 로컬 PC 사진으로 임시 미리보기 테스트가 가능합니다.
+  * 각 작품 카드에 [확대 보기], [목업 크게 보기], [나란히 비교](Ch.01~03은 [추가 1·2 비교] 포함) 버튼이 제공됩니다.
+    나란히 비교 모드에서는 좌·우 패널별로 메인/추가1/추가2/목업을 자유롭게 고르거나 좌우 바꾸기가 가능합니다.
 
 [3] 무료 도메인으로 배포하는 간단한 방법 (3가지)
   1) GitHub Pages (추천): 저장소(Repository) 생성 후 index.html + images/ 폴더 업로드 → Settings → Pages 활성화
