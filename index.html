@@ -750,22 +750,23 @@
       box-shadow: 0 8px 20px -12px rgba(47, 41, 34, 0.35);
       position: relative;
       flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--room-accent);
     }
-    .toc-circle .media-slot {
-      width: 100%; height: 100%;
-      --slot-bg: var(--room-soft);
-      --slot-accent: var(--room-accent);
+    .toc-circle .toc-icon-svg {
+      width: 42px;
+      height: 42px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
-    .toc-circle .slot-placeholder {
-      border: none;
-      padding: 8px;
-      gap: 2px;
-      background: var(--room-soft);
+    .toc-circle .toc-icon-svg svg {
+      width: 100%;
+      height: 100%;
+      display: block;
     }
-    .toc-circle .slot-placeholder .ph-shape { width: 42px; height: 42px; opacity: 1; }
-    .toc-circle .slot-placeholder .ph-label,
-    .toc-circle .slot-placeholder .ph-ratio { display: none; }
-    .toc-circle .slot-placeholder .ph-file { font-size: 0.56rem; padding: 1px 5px; }
     .toc-num {
       font-size: 0.72rem;
       font-weight: 800;
@@ -1561,6 +1562,7 @@
       .toc-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
       .toc-card { padding: 20px 12px; }
       .toc-circle { width: 88px; height: 88px; }
+      .toc-circle .toc-icon-svg { width: 38px; height: 38px; }
       .design-card, .design-card.is-solo { padding: 18px; gap: 20px; }
       .sub-pair-grid { gap: 8px; }
       .floating-tools { right: 12px; bottom: 12px; }
@@ -1846,7 +1848,6 @@
           accent: '#D96B4F',
           soft: '#F2DDD6',
           hasSubs: true,
-          tocIcon: 'images/toc_01_living.png',
           tocDesc: '밀도 높은 고대 이집트 상징 그래픽으로 공간의 중심을 잡는 거실',
           openerPhoto: 'images/room_01_photo.png',
           openerFabric: 'images/room_01_fabric.png',
@@ -1927,7 +1928,6 @@
           accent: '#7A9468',
           soft: '#E0E7DA',
           hasSubs: true,
-          tocIcon: 'images/toc_02_kitchen.png',
           tocDesc: '꽃과 식물의 리듬으로 익숙한 식탁과 주방에 생기를 더하는 공간',
           openerPhoto: 'images/room_02_photo.png',
           openerFabric: 'images/room_02_fabric.png',
@@ -2008,7 +2008,6 @@
           accent: '#6488A4',
           soft: '#DCE6EE',
           hasSubs: true,
-          tocIcon: 'images/toc_03_play.png',
           tocDesc: '유쾌한 움직임과 놀이의 순간이 통통 튀는 활기찬 키즈 공간',
           openerPhoto: 'images/room_03_photo.png',
           openerFabric: 'images/room_03_fabric.png',
@@ -2089,7 +2088,6 @@
           accent: '#8F8299',
           soft: '#EAE4EE',
           hasSubs: false,
-          tocIcon: 'images/toc_04_rest.png',
           tocDesc: '파스텔 색감과 다정한 동물 이야기로 고요한 온기를 채우는 쉼의 방',
           openerPhoto: 'images/room_04_photo.png',
           openerFabric: 'images/room_04_fabric.png',
@@ -2133,7 +2131,7 @@
       ]
     };
 
-    /* ================= SVG 아이콘 (이미지 미삽입 시 자동 표시) ================= */
+    /* ================= SVG 아이콘 (목차 원형 아이콘 전용 고정) ================= */
     const ROOM_ICONS = {
       'room-01': `<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 26v-5a4 4 0 014-4h24a4 4 0 014 4v5"/><path d="M6 26h36v8a2 2 0 01-2 2H8a2 2 0 01-2-2v-8z"/><path d="M10 36v4M38 36v4"/><path d="M16 22h16"/></svg>`,
       'room-02': `<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h24l-2 16H14l-2-16z"/><path d="M8 20h32M20 20v-4a4 4 0 018 0v4"/><path d="M19 10c0-2 2-3 2-5M27 10c0-2 2-3 2-5"/></svg>`,
@@ -2228,15 +2226,8 @@
       document.getElementById('toc-lead').innerHTML = D.tocLead;
       document.getElementById('toc-grid').innerHTML = D.rooms.map(r => `
         <a href="#${r.id}" class="toc-card" style="--room-accent:${r.accent}; --room-soft:${r.soft};">
-          <div class="toc-circle">
-            ${createSlot({
-              src: r.tocIcon,
-              label: r.tocTitle || r.nameKo,
-              ratio: '1:1 원형 아이콘/크롭',
-              accent: r.accent,
-              bg: r.soft,
-              icon: ROOM_ICONS[r.id]
-            })}
+          <div class="toc-circle" aria-hidden="true">
+            <span class="toc-icon-svg">${ROOM_ICONS[r.id]}</span>
           </div>
           <div class="toc-num">ROOM ${r.num}</div>
           <h3>${r.tocTitle || r.nameKo}</h3>
