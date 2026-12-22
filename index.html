@@ -1051,21 +1051,6 @@
       flex-direction: column;
       height: 100%;
     }
-    .design-header-meta {
-      display: flex;
-      align-items: center;
-      justify-content: flex-start;
-      gap: 10px;
-      margin-bottom: 10px;
-    }
-    .draft-badge {
-      font-size: 0.68rem;
-      font-weight: 700;
-      color: #8A5A2B;
-      background: #F6E9D7;
-      padding: 3px 9px;
-      border-radius: 999px;
-    }
     .design-card h3 {
       font-size: 1.38rem;
       font-weight: 800;
@@ -1824,7 +1809,6 @@
          4개의 방(챕터) & 15개 작품 데이터
          - Ch.01~03: 각 4작품, hasSubs: true  → 메인 1 + 추가 2(sub1, sub2) + 목업 1
          - Ch.04:    3작품,   hasSubs: false → 메인 1 단독 + 목업 1
-         - isDraft: true 로 표시된 항목은 PDF 원문 텍스트가 미추출되어 수정이 필요한 자리입니다.
       ===================================================================== */
       rooms: [
         /* -------------------- CH.01 거실 (Ancient Wave) -------------------- */
@@ -1849,7 +1833,6 @@
               titleKo: '주문의 격자',
               titleEn: 'Lattice of Spells',
               desc: '고대 이집트의 사후 세계관을 담은 『사자의 서』에서 영감을 얻은 패턴입니다. 황금 빛과 붉은 색의 다이아몬드 구조 안에 아누비스가 심장을 저울에 다는 장면과 상형문자를 반복 배치했습니다. 사후 세계로 떠나는 이의 안전한 여정과 보호를 기원했던 상징을 현대적인 패턴으로 재해석했습니다.',
-              isDraft: true,
               swatches: ['#FBF7F3', '#F4C76D', '#DC694A', '#4E7AC4', '#3A311F'],
               main: 'images/p01_main.png',
               sub1: 'images/p01_sub1.png',
@@ -1864,7 +1847,6 @@
               titleKo: '수호의 석비',
               titleEn: 'Stele of Protection',
               desc: '호루스의 눈을 중심 모티프로 삼아 고대 이집트의 상형문자와 새, 신성한 상징들을 격자 형태로 구성한 패턴입니다. 테라코타, 오커, 아이보리와 블루의 대비로 유물의 색감을 표현하고, 굵은 선과 반복되는 기호로 그래픽적인 리듬을 더했습니다. 보호와 회복을 상징하는 호루스의 눈을 현대적인 패턴으로 재해석했습니다.',
-              isDraft: true,
               swatches: ['#FBF7F3', '#F4C76D', '#DC694A', '#4E7AC4', '#3A311F'],
               main: 'images/p02_main.png',
               sub1: 'images/p02_sub1.png',
@@ -1879,7 +1861,6 @@
               titleKo: '스카라베의 도약',
               titleEn: 'Leap of the Scarab',
               desc: '영원한 생명력과 새로운 시작을 상징하는 날개 달린 스카라베를 중심으로 정체된 현실을 박차고 도약하려는 현대 사회인의 에너지를 시각화합니다. 앙크와 연꽃 등 수호의 상징들을 자유롭게 배치해 어떤 시련 속에서도 흔들리지 않고 스스로를 재창조해 나가는 강인한 의지를 담아냅니다',
-              isDraft: true,
               swatches: ['#F4C76D', '#56955F', '#D45755', '#4E7AC4', '#736343'],
               main: 'images/p03_main.png',
               sub1: 'images/p03_sub1.png',
@@ -1894,7 +1875,6 @@
               titleKo: '나일의 생명',
               titleEn: 'Life of the Nile',
               desc: '고대 이집트 벽화와 장식에서 영감을 받아 고양이와 새, 뱀, 식물 모티브를 촘촘히 반복한 패턴입니다. 짙은 바탕 위에 테라코타와 블루, 골드 라인을 더해 각 형상이 선명하게 드러나도록 구성하였고, 동물과 자연의 상징이 어우러져 생동감과 신비로운 분위기를 전합니다',
-              isDraft: true,
               swatches: ['#F4C76D', '#BE4E30', '#3A446C', '#3A311F'],
               main: 'images/p04_main.png',
               sub1: 'images/p04_sub1.png',
@@ -1912,7 +1892,7 @@
           id: 'room-02',
           num: '02',
           tocTitle: 'Table',
-          nameKo: '주방',
+          nameKo: 'Table',
           nameEn: 'Kitchen',
           series: 'Graphic Bloom',
           seriesSub: 'Flowers in Bold Shapes and Lines',
@@ -1929,7 +1909,6 @@
               titleKo: '대추꽃의 결실',
               titleEn: 'Jujube: From Blossom to Fruit',
               desc: '대추나무의 줄기와 잎 사이로 별 모양의 작은 꽃이 피고, 붉은 열매로 익어가는 모습을 패턴으로 담아냅니다. 초록 덩굴을 따라 반복되는 꽃과 대추는 꽃에서 열매로 이어지는 자연의 결실을 표현합니다. 크림색 바탕과 따뜻한 붉은색의 대비로 식물의 생명력과 풍성한 분위기를 더했습니다.',
-              isDraft: true,
               swatches: ['#F8F6EE', '#F4EFDB', '#D9CB86', '#96C182', '#BB545C', '#567A47', '#436140'],
               main: 'images/p05_main.png',
               sub1: 'images/p05_sub1.png', 
@@ -1944,7 +1923,6 @@
               titleKo: '튤립 행렬',
               titleEn: 'Tulip Parade',
               desc: '민트빛 바탕 위로 다채로운 색의 튤립이 반복되는 패턴입니다. 짙은 초록색 줄기와 잎이 꽃들을 이어주고, 또렷한 윤곽선과 다채로운 색의 대비가 경쾌한 리듬을 만듭니다. 각기 다른 방향으로 피어난 튤립을 그래픽적으로 구성해 생기 넘치는 봄의 분위기를 담아냅니다.',
-              isDraft: true,
               swatches: ['#F8F0F0', '#FFE769', '#FAC3C9', '#A6D9A9', '#E69D55', '#F04E5A', '#648260'],
               main: 'images/p06_main.png',
               sub1: 'images/p06_sub1.png',
@@ -1959,7 +1937,6 @@
               titleKo: '꽃밭 속의 곰',
               titleEn: ' Bear Among the Flowers',
               desc: '짙은 초록 바탕에 튤립과 작은 들꽃을 빼곡히 배치하고, 노란 꽃으로 곰의 형상을 표현한 패턴입니다. 다양한 색과 크기의 꽃들이 어우러져 풍성한 들판의 분위기를 만들고, 꽃 사이에 숨어 있는 곰을 발견하는 재미를 더합니다. 자연의 생동감과 사랑스러운 상상력을 그래픽적으로 담아냅니다.',
-              isDraft: true,
               swatches: ['#FFE769', '#A8CFF1', '#A2D59B', '#DDA8F0', '#F995A0', '#435840'],
               main: 'images/p07_main.png',
               sub1: 'images/p07_sub1.png',
@@ -1974,7 +1951,6 @@
               titleKo: '데이지의 햇살',
               titleEn: 'Daisies in Sunshine',
               desc: '은 노란 바탕 위에 크기와 방향이 다른 데이지를 반복 배치한 패턴입니다. 흰 꽃잎과 주황빛 꽃술, 초록 줄기와 잎이 어우러져 경쾌한 리듬을 만들고, 또렷한 윤곽선이 각 모티프를 선명하게 드러냅니다. 햇살 가득한 들판의 밝고 활기찬 분위기를 담아냅니다.',
-              isDraft: true,
               swatches: ['#FDFCF5', '#FFF878', '#EEEAC7', '#FFCB69', '#9FD884', '#6C915D', '#436140'],
               main: 'images/p08_main.png',
               sub1: 'images/p08_sub1.png',
@@ -1992,7 +1968,7 @@
           id: 'room-03',
           num: '03',
           tocTitle: 'Joy',
-          nameKo: '놀이방',
+          nameKo: 'Joy',
           nameEn: 'Playroom',
           series: 'Playful Wave',
           seriesSub: 'Playful Graphic Patterns for Kids',
@@ -2009,7 +1985,6 @@
               titleKo: '동물 친구들의 줄사다리 놀이',
               titleEn: "Animal Friends' Rope Ladder Play",
               desc: '따뜻한 살구빛 바탕 위에 사자와 곰, 기린 등 동물 친구들이 줄사다리 놀이를 즐기는 모습을 반복해 담았습니다. 화면을 가로지르는 붉은 줄과 밝은 색의 옷, 자유로운 동작이 어우러져 활기찬 움직임을 만듭니다. 손으로 그린 듯한 선과 친근한 캐릭터로 친구들과 함께하는 놀이의 즐거움을 표현했습니다.',
-              isDraft: false,
               swatches: ['#F1F1F1', '#FFCC80', '#FFAD31', '#B6BAD0', '#60B9C2', '#C73838', '#573D16'],
               main: 'images/p09_main.png',
               sub1: 'images/p09_sub1.png',
@@ -2024,7 +1999,6 @@
               titleKo: '토끼들의 폴짝 시간',
               titleEn: 'Bunny Jump Time',
               desc: '토끼들이 뜀틀을 넘고 뛰어오르는 순간을 반복해 담은 키즈 패턴입니다. 빨강·노랑·파랑의 기하학적 형태가 운동기구와 주변 요소로 어우러지고, 토끼들의 다양한 자세와 흰 움직임 선이 활기찬 리듬을 만듭니다. 토끼들의 움직임을 따라가며 놀이의 재미를 발견할 수 있습니다.',
-              isDraft: false,
               swatches: ['#EBEDF1', '#BFD9EB', '#FFAB2D', '#B0B2B7', '#278DD4', '#C73838', '#113B58'],
               main: 'images/p10_main.png',
               sub1: 'images/p10_sub1.png',
@@ -2039,7 +2013,6 @@
               titleKo: '블록 위의 균형 놀이',
               titleEn: 'Balancing on Blocks',
               desc: '동물 친구들이 알록달록한 블록 위에서 균형을 잡는 모습을 반복해 담았습니다. 알록달록한 블록과 다양한 동작의 캐릭터가 경쾌한 리듬을 만들고, 굵은 윤곽선과 선명한 색 대비가 그래픽적인 인상을 더합니다. 중심을 잡는 놀이의 즐거움과 활기찬 에너지를 표현했습니다.',
-              isDraft: false,
               swatches: ['#FBF6F6', '#FFAD31', '#B6BAD0', '#60B9C2', '#278DD4', '#C73838', '#113B58'],
               main: 'images/p11_main.png',
               sub1: 'images/p11_sub1.png',
@@ -2054,7 +2027,6 @@
               titleKo: '터널 속 작은 모험',
               titleEn: 'Little Tunnel Adventures',
               desc: '알록달록한 터널과 그 안팎에서 노는 동물 친구들의 모습을 반복해 담았습니다. 빨강·노랑·파랑 줄무늬 터널이 패턴에 경쾌한 색의 리듬을 만들고, 기어가고 뛰어나오는 캐릭터들의 동작이 놀이의 생동감을 더합니다. 터널을 통과하며 새로운 공간을 탐험하는 아이들의 호기심과 즐거움을 그래픽적으로 표현했습니다',
-              isDraft: false,
               swatches: ['##FBF6F6', '#FFAD31', '#23B541', '#E967B5', '#278DD4', '#C73838', '#0A5018'],
               main: 'images/p12_main.png',
               sub1: 'images/p12_sub1.png',
@@ -2072,7 +2044,7 @@
           id: 'room-04',
           num: '04',
           tocTitle: 'Calm',
-          nameKo: '휴식방',
+          nameKo: 'Calm',
           nameEn: 'Rest Room',
           series: 'Pastel Pals',
           seriesSub: 'Gentle pastel patterns with charming animal characters',
@@ -2089,7 +2061,6 @@
               titleKo: '나뭇가지 위의 느긋한 하루',
               titleEn: 'A Slow Day in the Trees',
               desc: '연한 민트빛 바탕 위에 나무늘보와 나무가 있는 풍경을 가로 방향으로 반복한 패턴입니다. 가지에 매달리거나 편안히 쉬는 나무늘보의 모습과 작은 나무들이 어우러져 잔잔한 리듬을 만듭니다. 부드러운 수채화 질감과 은은한 색감으로 숲속의 평온하고 느긋한 분위기를 담았습니다.',
-              isDraft: false,
               swatches: ['#DEEEED', '#C9C0B9', '#A9CC61', '#9A7D59', '#483622'],
               main: 'images/p13_main.png',
               mockup: 'images/p13_mockup.png',
@@ -2100,7 +2071,6 @@
               titleKo: '꿀을 찾아 바쁜 하루',
               titleEn: 'A Busy Day for Honey',
               desc: '벌집 사이를 바쁘게 오가는 곰과 벌, 꿀단지와 벌집을 반복해 담은 패턴입니다. 꿀을 찾고 나누는 곰돌이들의 다양한 움직임이 장면마다 작은 이야기를 만들고, 벌집 모양의 육각형이 패턴에 규칙적인 리듬을 더합니다.',
-              isDraft: false,
               swatches: ['#FBEEE7', '#F6EDDA', '#F5AA51', '#C16E45', '#655A4C'],
               main: 'images/p14_main.png',
               mockup: 'images/p14_mockup.png',
@@ -2111,7 +2081,6 @@
               titleKo: '두더지들의 작은 작업실',
               titleEn: "The Little Moles' Workshop",
               desc: '[원문 설명 확인 후 입력] 부드러운 파스텔 톤과 따뜻한 그림 질감으로 안경 쓴 두더지와 작은 친구들의 일상을 담은 패턴 자리입니다.',
-              isDraft: true,
               swatches: ['#E2E087', '#BFD5F0', '#F5BB7F', '#DCC8C1', '#645331'],
               main: 'images/p15_main.png',
               mockup: 'images/p15_mockup.png',
@@ -2372,7 +2341,6 @@
           </div>
 
           <div class="design-info-col">
-            ${d.isDraft ? '<div class="design-header-meta"><span class="draft-badge">원문 제목·설명 입력 자리</span></div>' : ''}
             <h3>${d.titleKo}</h3>
             <p class="design-en">${d.titleEn}</p>
             <p class="design-desc">${d.desc}</p>
