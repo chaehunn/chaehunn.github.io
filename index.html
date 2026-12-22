@@ -1054,18 +1054,9 @@
     .design-header-meta {
       display: flex;
       align-items: center;
-      justify-content: space-between;
+      justify-content: flex-start;
       gap: 10px;
       margin-bottom: 10px;
-    }
-    .design-code {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.74rem;
-      font-weight: 700;
-      padding: 3px 10px;
-      border-radius: 999px;
-      background: var(--room-soft);
-      color: var(--ink);
     }
     .draft-badge {
       font-size: 0.68rem;
@@ -2383,10 +2374,7 @@
           </div>
 
           <div class="design-info-col">
-            <div class="design-header-meta">
-              <span class="design-code">${r.num} · ${r.nameKo} / ${d.code}</span>
-              ${d.isDraft ? '<span class="draft-badge">원문 제목·설명 입력 자리</span>' : ''}
-            </div>
+            ${d.isDraft ? '<div class="design-header-meta"><span class="draft-badge">원문 제목·설명 입력 자리</span></div>' : ''}
             <h3>${d.titleKo}</h3>
             <p class="design-en">${d.titleEn}</p>
             <p class="design-desc">${d.desc}</p>
