@@ -291,47 +291,6 @@
       pointer-events: none;
     }
 
-    /* 슬롯 인스펙터(이미지 교체 도우미) 모드 활성화 시 오버레이 */
-    .slot-debug-badge {
-      display: none;
-      position: absolute;
-      top: 8px; left: 8px; right: 8px;
-      z-index: 6;
-      justify-content: space-between;
-      align-items: center;
-      gap: 6px;
-      pointer-events: none;
-    }
-    body.show-slot-guide .slot-debug-badge { display: flex; }
-    body.show-slot-guide .media-slot {
-      outline: 2px dashed var(--bridge);
-      outline-offset: -2px;
-      cursor: pointer !important;
-    }
-    .dbg-chip {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.64rem;
-      font-weight: 700;
-      padding: 3px 7px;
-      border-radius: 6px;
-      background: rgba(47, 41, 34, 0.9);
-      color: #FFFDF8;
-      pointer-events: auto;
-      max-width: 75%;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-    .dbg-test-btn {
-      font-size: 0.64rem;
-      font-weight: 700;
-      padding: 3px 7px;
-      border-radius: 6px;
-      background: var(--bridge);
-      color: #FFFDF8;
-      pointer-events: auto;
-    }
-
     /* ================= HERO / COVER (PDF 표지 + 마우스 패럴랙스) ================= */
     .hero {
       position: relative;
@@ -1446,31 +1405,6 @@
       white-space: nowrap;
     }
 
-    /* ================= FLOATING TOOLS (슬롯 경로 확인 & 로컬 테스트) ================= */
-    .floating-tools {
-      position: fixed;
-      right: 18px;
-      bottom: 18px;
-      z-index: 120;
-      display: flex;
-      gap: 8px;
-    }
-    .tool-fab {
-      font-size: 0.76rem;
-      font-weight: 800;
-      padding: 10px 15px;
-      border-radius: 999px;
-      background: var(--ink);
-      color: #FFFDF8;
-      box-shadow: 0 10px 24px -8px rgba(47, 41, 34, 0.5);
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      transition: transform 0.2s ease, background 0.2s ease;
-    }
-    .tool-fab:hover { transform: translateY(-2px); }
-    .tool-fab.active { background: var(--bridge); }
-
     .toast {
       position: fixed;
       left: 50%;
@@ -1541,14 +1475,11 @@
       .toc-circle .toc-icon-svg { width: 38px; height: 38px; }
       .design-card, .design-card.is-solo { padding: 18px; gap: 20px; }
       .sub-pair-grid { gap: 8px; }
-      .floating-tools { right: 12px; bottom: 12px; }
-      .tool-fab { font-size: 0.72rem; padding: 9px 13px; }
     }
   </style>
 </head>
 <body>
   <div class="global-texture" aria-hidden="true"></div>
-  <input type="file" id="hidden-file-picker" accept="image/*" style="display:none" />
 
   <!-- ================= HEADER / NAV ================= -->
   <header class="site-nav" id="site-nav">
@@ -1722,13 +1653,6 @@
       <button class="lb-close" id="lb-close" aria-label="닫기">✕</button>
     </div>
     <div class="lb-stage" id="lb-stage"></div>
-  </div>
-
-  <!-- ================= FLOATING SLOT INSPECTOR ================= -->
-  <div class="floating-tools">
-    <button class="tool-fab" id="toggle-slot-guide" title="모든 이미지 슬롯의 파일명을 화면에 표시하고 로컬 이미지를 바로 테스트해 볼 수 있습니다.">
-      <span>이미지 슬롯 경로 보기</span>
-    </button>
   </div>
 
   <div class="toast" id="toast"></div>
@@ -2114,10 +2038,6 @@
 
       return `
         <div class="media-slot ${clickable ? 'is-clickable' : ''}" id="${id}" data-src="${src}" style="${styleVars}">
-          <div class="slot-debug-badge">
-            <span class="dbg-chip">${src}</span>
-            <span class="dbg-test-btn">미리보기</span>
-          </div>
           <img src="${src}" alt="${label}" loading="lazy"
                onload="this.parentElement.classList.remove('is-missing')"
                onerror="this.parentElement.classList.add('is-missing')" />
@@ -2378,22 +2298,12 @@
       `;
     }
 
-    /* ================= 슬롯 클릭 (라이트박스 OR 로컬 미리보기) ================= */
-    let activeSlotForUpload = null;
-    const filePicker = document.getElementById('hidden-file-picker');
-
+    /* ================= 슬롯 클릭 (라이트박스) ================= */
     function bindSlotInteractions() {
       slotRegistry.forEach((info, id) => {
         const el = document.getElementById(id);
         if (!el) return;
-        el.addEventListener('click', (e) => {
-          if (document.body.classList.contains('show-slot-guide')) {
-            e.preventDefault();
-            e.stopPropagation();
-            activeSlotForUpload = id;
-            filePicker.click();
-            return;
-          }
+        el.addEventListener('click', () => {
           if (!info.clickable || !info.lbMeta) return;
           if (info.lbMeta.variant === 'opener') {
             openSingleSrcLightbox(info.lbMeta.title, info.lbMeta.sub, info.resolvedSrc);
@@ -2403,22 +2313,6 @@
         });
       });
     }
-
-    filePicker.addEventListener('change', (e) => {
-      const file = e.target.files?.[0];
-      if (!file || !activeSlotForUpload) return;
-      const url = URL.createObjectURL(file);
-      const el = document.getElementById(activeSlotForUpload);
-      const info = slotRegistry.get(activeSlotForUpload);
-      if (el && info) {
-        const img = el.querySelector('img');
-        img.src = url;
-        info.resolvedSrc = url;
-        el.classList.remove('is-missing');
-        showToast(`임시 미리보기 적용됨 (${info.src} 파일로 저장하면 영구 반영)`);
-      }
-      filePicker.value = '';
-    });
 
     /* ================= LIGHTBOX 로직 ================= */
     const lbEl = document.getElementById('lightbox');
@@ -2678,7 +2572,7 @@
     lbEl.addEventListener('click', (e) => { if (e.target === lbEl || e.target === lbStage) closeLightbox(); });
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLightbox(); });
 
-    /* ================= UI 인터랙션 (스크롤 스파이·복사·슬롯 인스펙터) ================= */
+    /* ================= UI 인터랙션 (스크롤 스파이·복사) ================= */
     const siteNav = document.getElementById('site-nav');
     const navLinks = document.getElementById('nav-links');
     const navToggle = document.getElementById('nav-toggle');
@@ -2699,14 +2593,6 @@
         a.classList.toggle('active', a.dataset.spy === current);
       });
     }, { passive: true });
-
-    const guideBtn = document.getElementById('toggle-slot-guide');
-    guideBtn.addEventListener('click', () => {
-      const active = document.body.classList.toggle('show-slot-guide');
-      guideBtn.classList.toggle('active', active);
-      guideBtn.querySelector('span').textContent = active ? '슬롯 확인 모드 끄기' : '이미지 슬롯 경로 보기';
-      showToast(active ? '아무 이미지 칸이나 클릭해 내 PC 이미지로 바로 미리보기 테스트할 수 있어요!' : '일반 보기 모드로 돌아왔습니다.');
-    });
 
     function copyText(str, msg) {
       navigator.clipboard?.writeText(str).then(() => showToast(msg)).catch(() => showToast(str));
